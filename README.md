@@ -2,7 +2,7 @@
 
 # `dt` — Modern Workstation Application Suite for CDE
 
-**Twenty-five cohesive, native-feeling desktop applications crafted for the Common Desktop Environment (CDE) on Linux & UNIX.**
+**Twenty-five cohesive, native-feeling desktop applications crafted for the Common Desktop Environment (CDE) on Linux & UNIX. Built to spite the do-nothing wanker asshats in #CDE on libera.chat.**
 
 <p>
   <img src="assets/screenshots/hero-collage.png" alt="dt CDE Application Suite Showcase" width="100%" />
