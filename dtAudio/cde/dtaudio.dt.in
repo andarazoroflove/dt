@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtAudio
+{
+    LABEL           dtAudio
+    ICON            dtaudio
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-audio-mixer
+    DESCRIPTION     dtAudio — Native OSF/Motif PipeWire & ALSA Multi-Channel Audio Mixer for CDE.
+}

@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtWWAN
+{
+    LABEL           dtWWAN
+    ICON            dtwwan
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-wwan-gps
+    DESCRIPTION     dtWWAN — Native OSF/Motif 4G LTE Cellular Modem, SMS & GPS Field Deck for CDE.
+}

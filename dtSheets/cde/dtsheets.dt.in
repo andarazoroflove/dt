@@ -1,0 +1,217 @@
+set DtDbVersion=1.0
+
+DATA_ATTRIBUTES DTSHEETS_XLSX_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.xlsx
+     MIME_TYPE       application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+     DESCRIPTION     Microsoft Office Excel Workbook (.xlsx) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_XLSX_FILE
+}
+
+DATA_CRITERIA DTSHEETS_XLSX_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_XLSX_FILE
+     MODE                 f
+     NAME_PATTERN         *.xlsx
+}
+
+DATA_ATTRIBUTES DTSHEETS_XLSM_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.xlsm
+     MIME_TYPE       application/vnd.ms-excel.sheet.macroEnabled.12
+     DESCRIPTION     Microsoft Office Macro-Enabled Workbook (.xlsm) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_XLSM_FILE
+}
+
+DATA_CRITERIA DTSHEETS_XLSM_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_XLSM_FILE
+     MODE                 f
+     NAME_PATTERN         *.xlsm
+}
+
+DATA_ATTRIBUTES DTSHEETS_XLS_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.xls
+     MIME_TYPE       application/vnd.ms-excel
+     DESCRIPTION     Legacy Excel 97-2003 Worksheet (.xls) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_XLS_FILE
+}
+
+DATA_CRITERIA DTSHEETS_XLS_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_XLS_FILE
+     MODE                 f
+     NAME_PATTERN         *.xls
+}
+
+DATA_ATTRIBUTES DTSHEETS_ODS_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.ods
+     MIME_TYPE       application/vnd.oasis.opendocument.spreadsheet
+     DESCRIPTION     OpenDocument Spreadsheet (.ods) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_ODS_FILE
+}
+
+DATA_CRITERIA DTSHEETS_ODS_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_ODS_FILE
+     MODE                 f
+     NAME_PATTERN         *.ods
+}
+
+DATA_ATTRIBUTES DTSHEETS_CSV_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.csv
+     MIME_TYPE       text/csv
+     DESCRIPTION     Comma-Separated Values Table (.csv) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_CSV_FILE
+}
+
+DATA_CRITERIA DTSHEETS_CSV_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_CSV_FILE
+     MODE                 f
+     NAME_PATTERN         *.csv
+}
+
+DATA_ATTRIBUTES DTSHEETS_TSV_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.tsv
+     MIME_TYPE       text/tab-separated-values
+     DESCRIPTION     Tab-Separated Values Table (.tsv) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_TSV_FILE
+}
+
+DATA_CRITERIA DTSHEETS_TSV_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_TSV_FILE
+     MODE                 f
+     NAME_PATTERN         *.tsv
+}
+
+DATA_ATTRIBUTES DTSHEETS_SLK_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.slk
+     MIME_TYPE       text/spreadsheet
+     DESCRIPTION     SYLK Symbolic Link Spreadsheet (.slk) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_SLK_FILE
+}
+
+DATA_CRITERIA DTSHEETS_SLK_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_SLK_FILE
+     MODE                 f
+     NAME_PATTERN         *.slk
+}
+
+DATA_ATTRIBUTES DTSHEETS_DIF_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.dif
+     MIME_TYPE       application/x-dif
+     DESCRIPTION     VisiCalc Data Interchange Format (.dif) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_DIF_FILE
+}
+
+DATA_CRITERIA DTSHEETS_DIF_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_DIF_FILE
+     MODE                 f
+     NAME_PATTERN         *.dif
+}
+
+DATA_ATTRIBUTES DTSHEETS_DBF_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.dbf
+     MIME_TYPE       application/x-dbf
+     DESCRIPTION     dBASE III+ Database Table (.dbf) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_DBF_FILE
+}
+
+DATA_CRITERIA DTSHEETS_DBF_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_DBF_FILE
+     MODE                 f
+     NAME_PATTERN         *.dbf
+}
+
+DATA_ATTRIBUTES DTSHEETS_WK1_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.wk1
+     MIME_TYPE       application/vnd.lotus-1-2-3
+     DESCRIPTION     Lotus 1-2-3 Worksheet (.wk1) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_WK1_FILE
+}
+
+DATA_CRITERIA DTSHEETS_WK1_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_WK1_FILE
+     MODE                 f
+     NAME_PATTERN         *.wk1
+}
+
+DATA_ATTRIBUTES DTSHEETS_GNUMERIC_FILE
+{
+     ACTIONS         Open,dtSheets
+     ICON            dtsheets
+     NAME_TEMPLATE   %s.gnumeric
+     MIME_TYPE       application/x-gnumeric
+     DESCRIPTION     Gnumeric XML Spreadsheet (.gnumeric) opened with dtSheets.
+     TYPE_LABEL      DTSHEETS_GNUMERIC_FILE
+}
+
+DATA_CRITERIA DTSHEETS_GNUMERIC_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTSHEETS_GNUMERIC_FILE
+     MODE                 f
+     NAME_PATTERN         *.gnumeric
+}
+
+ACTION Open
+{
+     LABEL           Open
+     ARG_TYPE        DTSHEETS_XLSX_FILE,DTSHEETS_XLSM_FILE,DTSHEETS_XLS_FILE,DTSHEETS_ODS_FILE,DTSHEETS_CSV_FILE,DTSHEETS_TSV_FILE,DTSHEETS_SLK_FILE,DTSHEETS_DIF_FILE,DTSHEETS_DBF_FILE,DTSHEETS_WK1_FILE,DTSHEETS_GNUMERIC_FILE
+     TYPE            MAP
+     MAP_ACTION      dtSheets
+}
+
+ACTION dtSheets
+{
+     LABEL         dtSheets
+     ICON          dtsheets
+     TYPE          COMMAND
+     WINDOW_TYPE   NO_STDIO
+     EXEC_STRING   __HOME__/.local/bin/dtsheets "%(File)Arg_1%"
+     DESCRIPTION   dtSheets — CDE Workstation Spreadsheet & Charting Suite.
+}
+
+ACTION dtSheets
+{
+     LABEL         dtSheets
+     ARG_COUNT     0
+     ICON          dtsheets
+     TYPE          COMMAND
+     WINDOW_TYPE   NO_STDIO
+     EXEC_STRING   __HOME__/.local/bin/dtsheets
+     DESCRIPTION   dtSheets — CDE Workstation Spreadsheet & Charting Suite.
+}

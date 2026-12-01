@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtPower
+{
+    LABEL           dtPower
+    ICON            dtpower
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-power-manager
+    DESCRIPTION     dtPower — Native OSF/Motif Battery, Power Profile & Backlight Manager for CDE.
+}

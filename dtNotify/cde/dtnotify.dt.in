@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtNotify
+{
+    LABEL           dtNotify
+    ICON            dtnotify
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-notifyd
+    DESCRIPTION     dtNotify — Native OSF/Motif Desktop Notification Daemon (org.freedesktop.Notifications) for CDE.
+}

@@ -1,0 +1,265 @@
+# #################################################################
+#
+#    Personalized copy of /usr/dt/config/C/sys.dtwmrc
+#    The Resource Description File for the CDE Window Manager dtwm
+#
+# #################################################################
+Menu DtBingMenu
+{
+    "Today's Bing Wallpaper"		f.exec "$HOME/.local/bin/cde-bing-wallpaper --today"
+    "Previous Wallpaper"		f.exec "$HOME/.local/bin/cde-bing-wallpaper --prev"
+    "Next Bing Wallpaper"		f.exec "$HOME/.local/bin/cde-bing-wallpaper --next"
+     no-label				f.separator
+    "Keep This Wallpaper (Toggle)"	f.exec "$HOME/.local/bin/cde-bing-wallpaper --toggle-keep"
+    "About Current Wallpaper..."	f.exec "$HOME/.local/bin/cde-bing-wallpaper --info"
+}
+
+Menu DtWifiMenu
+{
+    "Wi-Fi Networks..."			f.exec "$HOME/.local/bin/cde-wifi-manager"
+    "4G LTE & GPS Deck..."		f.exec "$HOME/.local/bin/cde-wwan-gps"
+    "Connection Editor..."		f.exec "/usr/bin/nm-connection-editor"
+     no-label				f.separator
+    "Turn Wi-Fi Radio On"		f.exec "$HOME/.local/bin/cde-wifi-manager --wifi-on"
+    "Turn Wi-Fi Radio Off"		f.exec "$HOME/.local/bin/cde-wifi-manager --wifi-off"
+}
+
+Menu DtVpnMenu
+{
+    "WireGuard VPN Applet..."		f.exec "$HOME/.local/bin/cde-vpn-manager"
+     no-label				f.separator
+    "Turn VPN On (wg0)"			f.exec "$HOME/.local/bin/cde-vpn-manager --on"
+    "Turn VPN Off (wg0)"		f.exec "$HOME/.local/bin/cde-vpn-manager --off"
+}
+
+Menu DtBluetoothMenu
+{
+    "Bluetooth Devices..."		f.exec "$HOME/.local/bin/cde-bt-manager"
+     no-label				f.separator
+    "Turn Bluetooth On"			f.exec "$HOME/.local/bin/cde-bt-manager --bt-on"
+    "Turn Bluetooth Off"		f.exec "$HOME/.local/bin/cde-bt-manager --bt-off"
+}
+
+Menu DtRotateMenu
+{
+    "Rotation & Tablet Controls..."	f.exec "$HOME/.local/bin/cde-rotate-screen"
+    "Rotate Next (90 deg)"		f.exec "$HOME/.local/bin/cde-rotate-screen --cycle"
+    "Toggle Auto-Rotate (Accelerometer)" f.exec "$HOME/.local/bin/cde-rotate-screen --toggle-auto-rotate"
+     no-label				f.separator
+    "Landscape (Normal)"		f.exec "$HOME/.local/bin/cde-rotate-screen --normal"
+    "Portrait Left (90 deg CCW)"	f.exec "$HOME/.local/bin/cde-rotate-screen --left"
+    "Upside Down (Inverted)"		f.exec "$HOME/.local/bin/cde-rotate-screen --inverted"
+    "Portrait Right (90 deg CW)"	f.exec "$HOME/.local/bin/cde-rotate-screen --right"
+     no-label				f.separator
+    "Toggle TouchPad"			f.exec "$HOME/.local/bin/cde-rotate-screen --toggle-touchpad"
+    "Detect External Display"		f.exec "$HOME/.local/bin/cde-rotate-screen --auto-display"
+}
+
+Menu DtToughbookMenu
+{
+    "ESPHamClock Layout & Setup..."	f.exec "$HOME/.local/bin/cde-hamclock-saver --interactive"
+    "Workstation PerfMeter..."		f.exec "$HOME/.local/bin/cde-sysmon"
+    "Sensor & Compass HUD..."		f.exec "$HOME/.local/bin/cde-sensor-deck"
+    "4G LTE & GPS Field Deck..."	f.exec "$HOME/.local/bin/cde-wwan-gps"
+     no-label				f.separator
+    "Tablet On-Screen Keyboard..."	f.exec "$HOME/.local/bin/cde-osk"
+    "dtPad Legal Pad..."		f.exec "$HOME/.local/bin/dtPad"
+    "Wacom Stylus & Ink Pad..."		f.exec "$HOME/.local/bin/cde-pen-pad"
+     no-label				f.separator
+    "SD / USB Media Mounter..."		f.exec "$HOME/.local/bin/cde-drives"
+    "Screenshot & Markup..."		f.exec "$HOME/.local/bin/cde-shot"
+    "Region Screenshot (Crosshair)..."	f.exec "$HOME/.local/bin/cde-shot --region"
+     no-label				f.separator
+    "Preview 3D Terrain HUD Saver..."	f.exec "$HOME/.local/bin/cde-saver-hud --window"
+    "Test Motif Notification"		f.exec "$HOME/.local/bin/cde-notifyd --test"
+}
+
+Menu DtRootMenu
+{
+    "Workspace Menu"			f.title
+    "Shuffle Up"			f.circle_up
+    "Shuffle Down"			f.circle_down
+    "Refresh"				f.refresh
+    "Minimize/Restore Front Panel"	f.toggle_frontpanel
+     no-label				f.separator
+    "Task Manager"			f.exec "$HOME/.local/bin/dtTask"
+    "dtPad Legal Pad..."		f.exec "$HOME/.local/bin/dtPad"
+    "Toughbook & Workstation Suite"	f.menu DtToughbookMenu
+    "dtTerm..."				f.exec "$HOME/.local/bin/dtTerm"
+    "Workstation PerfMeter..."		f.exec "$HOME/.local/bin/cde-sysmon"
+    "Tablet On-Screen Keyboard..."	f.exec "$HOME/.local/bin/cde-osk"
+     no-label				f.separator
+    "Audio Mixer..."			f.exec "$HOME/.local/bin/cde-audio-mixer"
+    "Power & Backlight..."		f.exec "$HOME/.local/bin/cde-power-manager"
+    "Screen Rotation"			f.menu DtRotateMenu
+    "Wi-Fi & Cellular"			f.menu DtWifiMenu
+    "WireGuard VPN"			f.menu DtVpnMenu
+    "Bluetooth"				f.menu DtBluetoothMenu
+    "Bing Wallpaper"			f.menu DtBingMenu
+     no-label				f.separator
+    "Restart Workspace Manager..."	f.restart
+     no-label				f.separator
+    "Log out..."			f.action ExitSession
+}
+
+Menu DtPanelMenu
+{
+    Restore			_R	f.normalize
+    Move			_M	f.move
+    Minimize			_n	f.minimize
+    Lower			_L	f.lower
+    Refresh			_f	f.refresh
+     no-label				f.separator
+    "Log out..."		_o	f.action ExitSession
+}
+
+Menu SampleWindowMenu
+{
+    "Restore"			_R			f.normalize
+    "Move"			_M			f.move
+    "Size"			_S			f.resize
+    "Minimize"			_n			f.minimize
+    "Maximize"			_x			f.maximize
+    "Lower"			_L			f.lower
+     no-label						f.separator
+    "Occupy Workspace..."	_O			f.workspace_presence
+    "Occupy All Workspaces"	_A			f.occupy_all
+    "Unoccupy Workspace"	_U			f.remove
+     no-label						f.separator
+    "Close"			_C	Alt<Key>F4	f.kill
+}
+
+Menu NoAcceleratorWindowMenu
+{
+    "Restore"			_R	f.normalize
+    "Move"			_M	f.move
+    "Size"			_S	f.resize
+    "Minimize"			_n	f.minimize
+    "Maximize"			_x	f.maximize
+    "Lower"			_L	f.lower
+     no-label				f.separator
+    "Occupy Workspace..."	_O	f.workspace_presence
+    "Occupy All Workspaces"	_A	f.occupy_all
+    "Unoccupy Workspace"	_U	f.remove
+     no-label				f.separator
+    "Close"			_C	f.kill
+}
+
+Keys DtKeyBindings
+{
+    Shift<Key>Escape		icon|window		f.post_wmenu
+    Alt<Key>space		icon|window		f.post_wmenu
+    Alt<Key>Tab			root|icon|window	f.next_key
+    Alt Shift<Key>Tab		root|icon|window	f.prev_key
+    Alt<Key>Escape		root|icon|window	f.next_key
+    Alt Shift<Key>Escape	root|icon|window	f.prev_key
+    Alt<Key>Down		root|icon|window	f.circle_down
+    Alt<Key>Up			root|icon|window	f.circle_up
+    Alt Ctrl Shift<Key>exclam	root|icon|window	f.set_behavior
+    Alt<Key>F6			window			f.next_key transient
+    Alt<Key>F10			root|icon|window	f.menu DtRootMenu
+    <Key>Super_L		root|icon|window	f.exec "$HOME/.local/bin/cde-panel-tray --raise-panel"
+    <Key>Super_R		root|icon|window	f.exec "$HOME/.local/bin/cde-panel-tray --raise-panel"
+    <Key>Menu			root|icon|window	f.restart -noconfirm
+    Mod4<Key>XF86WakeUp		root|icon|window	f.restart -noconfirm
+    Ctrl Alt<Key>Delete		root|icon|window	f.exec "$HOME/.local/bin/dtTask"
+    Ctrl Alt<Key>KP_Delete	root|icon|window	f.exec "$HOME/.local/bin/dtTask"
+    Ctrl Alt<Key>r		root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --cycle"
+    Ctrl Alt<Key>t		root|icon|window	f.exec "$HOME/.local/bin/dtterm"
+    Ctrl Alt<Key>k		root|icon|window	f.exec "$HOME/.local/bin/cde-osk"
+    Ctrl Alt<Key>m		root|icon|window	f.exec "$HOME/.local/bin/cde-sysmon"
+    <Key>Print			root|icon|window	f.exec "$HOME/.local/bin/cde-shot"
+    Shift<Key>Print		root|icon|window	f.exec "$HOME/.local/bin/cde-shot --region"
+    <Key>XF86MonBrightnessDown	root|icon|window	f.exec "$HOME/.local/bin/cde-power-manager --brightness-down"
+    <Key>XF86MonBrightnessUp	root|icon|window	f.exec "$HOME/.local/bin/cde-power-manager --brightness-up"
+    <Key>XF86MonBrightnessCycle	root|icon|window	f.exec "$HOME/.local/bin/cde-power-manager --brightness-cycle"
+    <Key>XF86Display		root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --auto-display"
+    <Key>XF86DisplayOff		root|icon|window	f.exec "/usr/bin/xset dpms force off"
+    <Key>XF86AudioRaiseVolume	root|icon|window	f.exec "/usr/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && /usr/bin/wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
+    <Key>XF86AudioLowerVolume	root|icon|window	f.exec "/usr/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    <Key>XF86AudioMute		root|icon|window	f.exec "/usr/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    <Key>XF86AudioMicMute	root|icon|window	f.exec "/usr/bin/wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    <Key>XF86Battery		root|icon|window	f.exec "$HOME/.local/bin/cde-power-manager"
+    <Key>XF86Launch1		root|icon|window	f.exec "$HOME/.local/bin/dtPad"
+    <Key>XF86RotateWindows	root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --cycle"
+    <Key>XF86TouchpadToggle	root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --toggle-touchpad"
+    <Key>XF86TouchpadOn		root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --touchpad-on"
+    <Key>XF86TouchpadOff	root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --touchpad-off"
+    <Key>XF86WLAN		root|icon|window	f.exec "$HOME/.local/bin/cde-wifi-manager"
+    <Key>XF86Bluetooth		root|icon|window	f.exec "$HOME/.local/bin/cde-bt-manager"
+    <Key>XF86ScreenSaver	root|icon|window	f.exec "/usr/dt/bin/dtaction LockDisplay"
+}
+
+Buttons DtButtonBindings
+{
+    <Btn1Down>		root			f.marquee_selection
+    <Btn3Down>		root			f.menu  DtRootMenu
+    <Btn1Down>		frame|icon		f.raise
+    <Btn3Down>		frame|icon		f.post_wmenu
+    Alt<Btn1Down>	icon|window		f.move
+    Alt<Btn3Down>	window			f.minimize
+}
+
+Menu DefaultWindowMenu
+{
+    "Restore"	_R	Alt<Key>F5	f.normalize
+    "Move"	_M	Alt<Key>F7	f.move
+    "Size"	_S	Alt<Key>F8	f.resize
+    "Minimize"	_n	Alt<Key>F9	f.minimize
+    "Maximize"	_x	Alt<Key>F10	f.maximize
+    "Lower"	_L	Alt<Key>F3	f.lower
+     no-label						f.separator
+    "Occupy Workspace..."	_O			f.workspace_presence
+    "Occupy All Workspaces"	_A			f.occupy_all
+    "Unoccupy Workspace"	_U			f.remove
+    no-label				f.separator
+    "Close"	_C	Alt<Key>F4	f.kill
+}
+
+Keys DefaultKeyBindings
+{
+    Shift<Key>Escape		icon|window		f.post_wmenu
+    Alt<Key>space		icon|window		f.post_wmenu
+    Alt<Key>Tab			root|icon|window	f.next_key
+    Alt Shift<Key>Tab		root|icon|window	f.prev_key
+    Alt<Key>Escape		root|icon|window	f.next_key
+    Alt Shift<Key>Escape	root|icon|window	f.prev_key
+    Alt Ctrl Shift<Key>exclam	root|icon|window	f.set_behavior
+    Alt<Key>F6			window			f.next_key transient
+    <Key>Super_L		root|icon|window	f.exec "$HOME/.local/bin/cde-panel-tray --raise-panel"
+    <Key>Super_R		root|icon|window	f.exec "$HOME/.local/bin/cde-panel-tray --raise-panel"
+    <Key>Menu			root|icon|window	f.restart -noconfirm
+    Mod4<Key>XF86WakeUp		root|icon|window	f.restart -noconfirm
+    Ctrl Alt<Key>Delete		root|icon|window	f.exec "$HOME/.local/bin/dtTask"
+    Ctrl Alt<Key>KP_Delete	root|icon|window	f.exec "$HOME/.local/bin/dtTask"
+    Ctrl Alt<Key>r		root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --cycle"
+    Ctrl Alt<Key>t		root|icon|window	f.exec "$HOME/.local/bin/dtterm"
+    Ctrl Alt<Key>k		root|icon|window	f.exec "$HOME/.local/bin/cde-osk"
+    Ctrl Alt<Key>m		root|icon|window	f.exec "$HOME/.local/bin/cde-sysmon"
+    <Key>Print			root|icon|window	f.exec "$HOME/.local/bin/cde-shot"
+    Shift<Key>Print		root|icon|window	f.exec "$HOME/.local/bin/cde-shot --region"
+    <Key>XF86MonBrightnessDown	root|icon|window	f.exec "$HOME/.local/bin/cde-power-manager --brightness-down"
+    <Key>XF86MonBrightnessUp	root|icon|window	f.exec "$HOME/.local/bin/cde-power-manager --brightness-up"
+    <Key>XF86MonBrightnessCycle	root|icon|window	f.exec "$HOME/.local/bin/cde-power-manager --brightness-cycle"
+    <Key>XF86Display		root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --auto-display"
+    <Key>XF86DisplayOff		root|icon|window	f.exec "/usr/bin/xset dpms force off"
+    <Key>XF86AudioRaiseVolume	root|icon|window	f.exec "/usr/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && /usr/bin/wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
+    <Key>XF86AudioLowerVolume	root|icon|window	f.exec "/usr/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    <Key>XF86AudioMute		root|icon|window	f.exec "/usr/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    <Key>XF86AudioMicMute	root|icon|window	f.exec "/usr/bin/wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    <Key>XF86Battery		root|icon|window	f.exec "$HOME/.local/bin/cde-power-manager"
+    <Key>XF86Launch1		root|icon|window	f.exec "$HOME/.local/bin/dtPad"
+    <Key>XF86RotateWindows	root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --cycle"
+    <Key>XF86TouchpadToggle	root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --toggle-touchpad"
+    <Key>XF86TouchpadOn		root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --touchpad-on"
+    <Key>XF86TouchpadOff	root|icon|window	f.exec "$HOME/.local/bin/cde-rotate-screen --touchpad-off"
+    <Key>XF86WLAN		root|icon|window	f.exec "$HOME/.local/bin/cde-wifi-manager"
+    <Key>XF86Bluetooth		root|icon|window	f.exec "$HOME/.local/bin/cde-bt-manager"
+    <Key>XF86ScreenSaver	root|icon|window	f.exec "/usr/dt/bin/dtaction LockDisplay"
+}
+
+Buttons DefaultButtonBindings
+{
+    <Btn1Down>		frame|icon	f.raise
+    <Btn3Down>		icon		f.post_wmenu
+}

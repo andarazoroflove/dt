@@ -2,7 +2,7 @@
 
 # `dt` — Modern Workstation Application Suite for CDE
 
-**Twenty-five cohesive, native-feeling desktop applications crafted for the Common Desktop Environment (CDE) on Linux & UNIX. Built to spite the do-nothing wanker asshats in #CDE on libera.chat.**
+**Forty-seven cohesive, native-feeling desktop applications crafted for the Common Desktop Environment (CDE) on Linux & UNIX. Built to spite the do-nothing wanker asshats in #CDE on libera.chat.**
 
 <p>
   <img src="assets/screenshots/hero-collage.png" alt="dt CDE Application Suite Showcase" width="100%" />
@@ -10,7 +10,7 @@
 
 <p>
   <a href="#quick-start--installation"><b>Quick Install</b></a> •
-  <a href="#application-directory"><b>All 25 Apps</b></a> •
+  <a href="#application-directory"><b>All 47 Apps</b></a> •
   <a href="#cde-palette--front-panel-architecture"><b>Palette Architecture</b></a> •
   <a href="./LICENSE"><b>MIT License</b></a>
 </p>
@@ -21,7 +21,7 @@
 
 ## Overview
 
-The **`dt` suite** brings essential modern capabilities — Microsoft 365 email & calendar sync, multi-tab `libDtTerm` terminal emulation, Apple Podcasts streaming & downloading, universal image viewing & MS Paint-style editing, GStreamer music/video playback with 60-second clip trimming, TLS Libera.Chat IRC, Rich Text/Markdown editing, fillable PDF forms, drag-and-drop archives, Transmission-style BitTorrent transfers, vintage HF/shortwave/NOAA/emergency radio & DSP test instruments (`dtRadio`, `dtScope`, `dtDecoder`, `dtRadar`, `dtSat`, `dtLog`, `dtMaps`), 4-track tape recording (`dtDeck`), analog hardware/network telemetry (`dtSys`, `dtNet`), an RPN/RF Motif calculator (`dtCalc`), and classic Windows game management — straight to the **Common Desktop Environment (`dtwm`)** without sacrificing the crisp 3D beveled ergonomics, spatial speed, or warm ivory reading wells of 1990s UNIX workstations.
+The **`dt` suite** brings essential modern capabilities — **20+ native C11 / OSF Motif 2.3 / Xlib workstation applications and daemons** (`dtMail`, `dtCalendar`, `dtTerm`, `dtCalc`, `dtTask` `Ctrl+Alt+Del` manager, embedded Front Panel `dtTray`, `dtAudio` PipeWire/ALSA mixer, `dtWifi`, `dtBluetooth`, `dtVPN` WireGuard oscilloscope, `dtPower`, `dtDrives` + Netlink automounter, `dtShot`, `dtNotify` D-Bus daemon, `dtOSK` focus-safe keyboard, `dtPen`, `dtRotate` + IIO auto-rotate daemon, `dtSensors` artificial horizon HUD, `dtWWAN` 4G LTE/GPS deck, `dtPerf` SGI/Sun perfmeter, `dtSaver` 3D terrain & ESPHamClock savers, plus `dtwine-frame`/`dtwine-scale` and `dtSession`/`dtSubpanel` `LD_PRELOAD` companions), a complete in-process LibreOfficeKit 25.2 office suite (`dtWrite`, `dtSheets`, `dtSlides`), a Wacom XInput2 stylus legal pad (`dtPad`), atomic Bing backdrops (`dtWallpaper`), Apple Podcasts, MS Paint & GStreamer studios, TLS IRC, fillable PDFs, BitTorrent transfers, and a full HF/SDR/NOAA radio & DSP test bench (`dtRadio`, `dtScope`, `dtDecoder`, `dtRadar`, `dtSat`, `dtLog`, `dtMaps`, `dtDeck`, `dtSys`, `dtNet`) — straight to the **Common Desktop Environment (`dtwm`)** without sacrificing the crisp 3D beveled ergonomics, spatial speed, or warm ivory reading wells of 1990s UNIX workstations.
 
 Every application lives in **its own self-contained directory** with its source code, multi-size CDE XPM icon set (`.pm`, `.l.pm`, `.m.pm`, `.s.pm`, `.t.pm`), CDE `DtDts` action/datatype definitions, Front Panel subpanel control (`.fp`), and standalone `install.sh`.
 
@@ -56,6 +56,28 @@ Every application lives in **its own self-contained directory** with its source 
 | <img src="assets/icons/dtnet.png" width="32" height="32" alt="dtNet" /> | **[`dtNet/`](./dtNet/)** | **SunNet/SGI-Style Analog Network Throughput Gauges & Visual World Traceroute Radar** | `Utilities Subpanel` |
 | <img src="assets/icons/dtcalc.png" width="32" height="32" alt="dtCalc" /> | **[`dtCalc/`](./dtCalc/)** | **Native OSF/Motif RPN, Algebraic, Scientific, RF & 64-Bit LED Programmer Calculator** | `Utilities Subpanel` |
 | <img src="assets/icons/dtdeluge.png" width="32" height="32" alt="dtDeluge" /> | **[`dtDeluge/`](./dtDeluge/)** | **Transmission-Style BitTorrent & Magnet Client in CDE OSF/Motif Livery** | `Utilities Subpanel` |
+| <img src="assets/icons/dtwrite.png" width="32" height="32" alt="dtWrite" /> | **[`dtWrite/`](./dtWrite/)** | **CDE Workstation Word Processor (LibreOffice Writer Clone — Office 365, ODT, WordPerfect & AbiWord)** | `Utilities Subpanel` |
+| <img src="assets/icons/dtsheets.png" width="32" height="32" alt="dtSheets" /> | **[`dtSheets/`](./dtSheets/)** | **CDE Workstation Spreadsheet & Charting Suite (LibreOffice Calc Clone — 500+ Formulas, XLSX, Lotus 1-2-3, SYLK & dBASE)** | `Utilities Subpanel` |
+| <img src="assets/icons/dtslides.png" width="32" height="32" alt="dtSlides" /> | **[`dtSlides/`](./dtSlides/)** | **CDE Presentation Studio & Fullscreen Presenter (LibreOffice Impress Clone — PPTX, ODP, Keynote & HTML5)** | `Utilities Subpanel` |
+| <img src="assets/icons/dtpad.png" width="32" height="32" alt="dtPad" /> | **[`dtPad/`](./dtPad/)** | **Fullscreen Wacom Stylus Ruled Legal Pad, Vector Shapes & Multi-Page PDF Notebook** | `Utilities Subpanel` |
+| <img src="assets/icons/dttask.png" width="32" height="32" alt="dtTask" /> | **[`dtTask/`](./dtTask/)** | **Native C11 / OSF Motif 2.3 Always-On-Top `Ctrl+Alt+Delete` Task & Hung Program Manager** | `Utilities / Root Menu` |
+| <img src="assets/icons/dttray.png" width="32" height="32" alt="dtTray" /> | **[`dtTray/`](./dtTray/)** | **Native X11/Motif Embedded CDE Front Panel System Tray & Live CPU/RAM Perfmeter** | `Front Panel Switch` |
+| <img src="assets/icons/dtaudio.png" width="32" height="32" alt="dtAudio" /> | **[`dtAudio/`](./dtAudio/)** | **Native C11 / OSF Motif 2.3 PipeWire & Multi-Channel ALSA Audio Mixer** | `Utilities / Tray` |
+| <img src="assets/icons/dtwifi.png" width="32" height="32" alt="dtWifi" /> | **[`dtWifi/`](./dtWifi/)** | **Native C11 / OSF Motif 2.3 Wi-Fi Scanner & NetworkManager (`nmcli`) Applet** | `Utilities / Tray` |
+| <img src="assets/icons/dtbluetooth.png" width="32" height="32" alt="dtBluetooth" /> | **[`dtBluetooth/`](./dtBluetooth/)** | **Native C11 / OSF Motif 2.3 BlueZ (`bluetoothctl`) Discovery, Audio & HID Manager** | `Utilities / Tray` |
+| <img src="assets/icons/dtvpn.png" width="32" height="32" alt="dtVPN" /> | **[`dtVPN/`](./dtVPN/)** | **Native C11 / OSF Motif 2.3 WireGuard (`wg0`) Tunnel Applet & Live Strip-Chart** | `Utilities / Root Menu` |
+| <img src="assets/icons/dtpower.png" width="32" height="32" alt="dtPower" /> | **[`dtPower/`](./dtPower/)** | **Native C11 / OSF Motif 2.3 Battery, Power Profile & ALS Auto-Backlight Manager** | `Utilities / Tray` |
+| <img src="assets/icons/dtdrives.png" width="32" height="32" alt="dtDrives" /> | **[`dtDrives/`](./dtDrives/)** | **Native C11 / OSF Motif 2.3 Removable USB/SD Mounter & `AF_NETLINK` Automounter** | `Utilities Subpanel` |
+| <img src="assets/icons/dtshot.png" width="32" height="32" alt="dtShot" /> | **[`dtShot/`](./dtShot/)** | **Native C11 / Xlib Crosshair Region Screenshot & Vector Arrow/Box Markup Studio** | `Utilities Subpanel` |
+| <img src="assets/icons/dtnotify.png" width="32" height="32" alt="dtNotify" /> | **[`dtNotify/`](./dtNotify/)** | **Native C11 / OSF Motif 2.3 D-Bus Desktop Notification Daemon (`org.freedesktop.Notifications`)** | `Session Daemon` |
+| <img src="assets/icons/dtosk.png" width="32" height="32" alt="dtOSK" /> | **[`dtOSK/`](./dtOSK/)** | **Focus-Safe Native C11 / OSF Motif 2.3 On-Screen Keyboard (`XTestFakeKeyEvent`)** | `Utilities Subpanel` |
+| <img src="assets/icons/dtpen.png" width="32" height="32" alt="dtPen" /> | **[`dtPen/`](./dtPen/)** | **Native C11 / OSF Motif 2.3 Wacom Digitizer Tuner & Vector Ink Scratchpad** | `Utilities Subpanel` |
+| <img src="assets/icons/dtrotate.png" width="32" height="32" alt="dtRotate" /> | **[`dtRotate/`](./dtRotate/)** | **Native C11 / OSF Motif 2.3 XRandR, Wacom & IIO Accelerometer Auto-Rotation Manager** | `Utilities / Root Menu` |
+| <img src="assets/icons/dtsensors.png" width="32" height="32" alt="dtSensors" /> | **[`dtSensors/`](./dtSensors/)** | **Native C11 / OSF Motif 2.3 Artificial Horizon, Tilt-Compensated Compass & Thermal HUD** | `Utilities Subpanel` |
+| <img src="assets/icons/dtwwan.png" width="32" height="32" alt="dtWWAN" /> | **[`dtWWAN/`](./dtWWAN/)** | **Native C11 / OSF Motif 2.3 4G LTE Cellular Modem, SMS & GNSS/GPS Field Deck** | `Radio Apps Subpanel` |
+| <img src="assets/icons/dtperf.png" width="32" height="32" alt="dtPerf" /> | **[`dtPerf/`](./dtPerf/)** | **Native C11 / OSF Motif 2.3 SGI `gr_osview` / Sun `perfmeter` Workstation Monitor** | `Utilities / Tray` |
+| <img src="assets/icons/dtsaver.png" width="32" height="32" alt="dtSaver" /> | **[`dtSaver/`](./dtSaver/)** | **Native C11 `libDtSvc` 3D Wireframe Terrain HUD & `/dev/shm` ESPHamClock Screensavers** | `Style Manager -> Screen` |
+| <img src="assets/icons/dtwallpaper.png" width="32" height="32" alt="dtWallpaper" /> | **[`dtWallpaper/`](./dtWallpaper/)** | **Atomic Zero-Flicker Daily Bing Workspace Backdrop Engine & Motif Archive Browser** | `Utilities / Root Menu` |
 
 ---
 
@@ -65,6 +87,7 @@ Every application lives in **its own self-contained directory** with its source 
 2. **Authentic Multi-Size XPM Icons:** Each folder ships `48×48` (`.l.pm` / `.pm`), `32×32` (`.m.pm`), `24×24` (`.s.pm`), and `16×16` (`.t.pm`) transparent X11 Pixmap icons for crisp rendering across the Front Panel, subpanels, `dtfile`, and minimized `dtwm` desktop icons.
 3. **Scoped `DtDts` File Associations:** File double-click actions (`dtPics` for images, `dtPlay` for audio/video, `dtReader` for PDFs, `dtNotes` for RTF/Markdown/text, `dtZip` for archives, `dtDeluge` for `.torrent` & `magnet:`, `dtCalendar` for `.ics` invites) register cleanly inside `~/.dt/types/`.
 4. **Multi-Column Subpanels & Centered Front Panel ([`dtSubpanel/`](./dtSubpanel/)):** Ships a lightweight `LD_PRELOAD` `dtwm` companion (`libdtwm_subpanel_cols.so` + `dtwm-wrapper`) that automatically splits tall subpanels (such as **Utilities**) into balanced two-column grids that never overlap the main Front Panel, while keeping the Front Panel locked bottom-center across **Restart Workspace Manager**.
+5. **Session & Window-Manager `LD_PRELOAD` Companions ([`dtSession/`](./dtSession/)):** Ships C11/Xlib shims and helpers including `libdtterm_smartclip.so` (smart `Ctrl+C`/`Ctrl+V` X11 `CLIPBOARD` integration for stock `/usr/dt/bin/dtterm`), `libdtsession_lockwake.so` (automatic DPMS display wake on CDE lock prompt), `cde-restart-wm` (`_DtWmRestartNoConfirm`), `cde-apply-layout` (ToolTalk `DtWsm` workspace configurator), and `vscode-cde-wm` (event-driven 3D beveled Motif window frame enforcer for VS Code under `dtwm`).
 
 ---
 
@@ -75,17 +98,18 @@ Every application lives in **its own self-contained directory** with its source 
 ```bash
 sudo apt update
 sudo apt install -y \
-  build-essential libmotif-dev libx11-dev libxt-dev libxpm-dev \
+  build-essential libmotif-dev libx11-dev libxt-dev libxpm-dev libpng-dev libxss-dev libxrender-dev libxtst-dev libdbus-1-dev \
   python3 python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 \
   gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 gstreamer1.0-plugins-good \
   gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav \
   gir1.2-webkit2-4.1 gir1.2-gtksource-4 gir1.2-evince-3.0 \
+  libreoffice-core libreoffice-writer libreoffice-calc libreoffice-impress abiword \
   python3-pil python3-numpy python3-requests imagemagick p7zip-full
 ```
 
 *(Note: `dtMail`, `dtCalendar`, `dtTerm`, and `dtCalc` also link against `/usr/dt/include` and `/usr/dt/lib` from a standard CDE installation.)*
 
-### Install All 25 Applications
+### Install All 47 Applications
 
 ```bash
 git clone https://github.com/andarazoroflove/dt.git
@@ -343,7 +367,8 @@ Manages classic Windows 95/98/XP/7/10 applications and offline GOG installers on
 ### Highlights
 - **GOG & Classic Installer Wizard** — Installs `.exe`, `.msi`, `.bat`, or portable folders into clean Wine prefixes while filtering out `Uninstall`/`Setup`/`Readme` clutter.
 - **Pure-Python PE32 / PE32+ / 16-Bit NE Icon Extractor** — Converts embedded Windows DIB icons + 1-bit AND masks into native CDE `.l.pm`/`.m.pm`/`.s.pm`/`.t.pm` icons.
-- **Per-App Windows Version & Virtual Desktop** — Switch `win95`..`win10`, `640x480`..`1280x720` virtual desktops, Winetricks runtimes, `winecfg`, and `regedit` in one click.
+- **Native C11 CDE Motif Framed Virtual Desktop (`dtwine-frame`) & Hardware Panel-Fitter (`dtwine-scale`)** — Wraps classic `640×480`..`1280×720` games inside a draggable 3D beveled OSF/Motif frame with **Minimize**, **Center**, **XRandR Fullscreen**, **Close**, and instant **`Pause / Break`** desktop toggle, plus zero-GPU-cost Intel i915 hardware panel-fitter scaling and Unity IL2CPP Wine PEB loader spin patching.
+- **Per-App Windows Version & Runtime Tools** — Switch `win95`..`win10`, Winetricks runtimes, `winecfg`, and `regedit` in one click.
 
 ```bash
 cd dtWine && ./install.sh
@@ -609,7 +634,438 @@ A faithful Transmission-style BitTorrent client crafted in CDE OSF/Motif livery.
 ```bash
 cd dtDeluge && ./install.sh
 ```
+---
 
+## <img src="assets/icons/dtwrite.png" width="40" height="40" align="absmiddle" alt="dtWrite icon" /> dtWrite
+
+**Folder:** [`./dtWrite/`](./dtWrite/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel` &nbsp;•&nbsp; **Stack:** Python 3 • GTK 3 (CDE Motif CSS) • Cairo • In-Process LibreOfficeKit 25.2 (`libmergedlo.so`)
+
+A full-featured CDE OSF/Motif clone of **LibreOffice Writer** powered directly in-process by LibreOffice 25.2 (`libmergedlo.so` via `ctypes` `paintTile()` + UNO command bus). Combines live multi-page WYSIWYG layout, engraved horizontal/vertical Cairo workstation rulers (`in` / `cm`), dual beveled Motif toolbars, a contextual Table Bar, Track Changes, and a live Outline/Statistics/Thumbnail Navigator with bidirectional Open & Save As across **Microsoft Office 2019/365** and classic archival word processor formats.
+
+<p align="center">
+  <img src="assets/screenshots/dtwrite.png" alt="dtWrite running under CDE dtwm" width="880" />
+</p>
+
+### Highlights
+- **In-Process LibreOffice 25.2 Writer Engine** — Zero-IPC `paintTile()` Cairo page rendering with interactive cursor blinking, multi-range selection highlights, 8-handle image/table geometry dragging, footnotes/endnotes, headers/footers, page breaks, multi-column page setups, and Track Changes.
+- **Office 2019/365 + Obscure & Archival Format Suite** — Native Open & Save As for **Word 2019/365 (`.docx`, `.docm`, `.dotx`)**, **OpenDocument (`.odt`, `.ott`, `.fodt`)**, **Word 97–2003 (`.doc`)**, **WordPerfect 5.1+ (`.wpd` bidirectional binary WPC exporter + `libwpd` import)**, **AbiWord (`.abw`, `.zabw` bidirectional AWML 1.0)**, **MS Works (`.wps`)**, **Rich Text (`.rtf`)**, **Markdown (`.md`)**, **EPUB 3 (`.epub`)**, **HTML/XHTML**, and **PDF (`.pdf`)**, plus import for **Lotus Word Pro (`.lwp`)**, **ClarisWorks (`.cwk`)**, **Apple Pages (`.pages`)**, and **StarWriter (`.sxw`, `.sdw`)**.
+- **6 Built-In Workstation Templates & Headless Verification** — Ships with *Formal Business Letter*, *Executive Technical Memo*, *Engineering RFC / Specification*, *Academic Paper (Two-Column)*, *Resume / CV*, and *Meeting Minutes*, verified end-to-end via `dtwrite --self-test`.
+
+```bash
+cd dtWrite && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtsheets.png" width="40" height="40" align="absmiddle" alt="dtSheets icon" /> dtSheets
+
+**Folder:** [`./dtSheets/`](./dtSheets/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel` &nbsp;•&nbsp; **Stack:** Python 3 • GTK 3 (CDE Motif CSS) • Cairo • In-Process LibreOfficeKit 25.2 (`libmergedlo.so`)
+
+A full-featured CDE OSF/Motif clone of **LibreOffice Calc** powered in-process by LibreOffice 25.2. Pairs LibreOffice Calc's 500+ spreadsheet formula evaluator with custom Cairo-rendered 3D beveled Motif column (`A, B, C...`) and row (`1, 2, 3...`) headers, a sunken `#FFF7E9` Name Box & Formula Bar with an interactive **`fx` Function Wizard**, multi-sheet beveled bottom tabs, a live **6-type Cairo Chart Wizard**, and round-trip spreadsheet compatibility from **Excel 2019/365** back to **VisiCalc DIF**, **SYLK**, **dBASE III+**, **Lotus 1-2-3**, and **Gnumeric**.
+
+<p align="center">
+  <img src="assets/screenshots/dtsheets.png" alt="dtSheets running under CDE dtwm" width="880" />
+</p>
+
+### Highlights
+- **500+ Calc Formulas, `fx` Wizard & Multi-Sheet Grid** — Full `SUM`, `VLOOKUP`, `XLOOKUP`, `INDEX`/`MATCH`, `SUMIFS`, `PMT`, `NPV`, `IRR`, `STDEV`, and matrix evaluation with live status-bar quick aggregates (`SUM`, `AVG`, `MIN`, `MAX`, `COUNT`), Freeze Panes, AutoFilter, Sort, Merge Cells, and Conditional Formatting presets.
+- **Cairo Chart Studio** — Interactive **Clustered Bar, Horizontal Bar, Multi-Series Line, Area, Pie/Donut, and XY Scatter** chart generator that embeds crisp high-DPI charts directly onto the worksheet or exports standalone PNGs.
+- **Universal Spreadsheet & Legacy Database Formats** — Bidirectional Open & Save As for **Excel 2019/365 (`.xlsx`, `.xlsm`, `.xltx`, plus `.xlsb` open)**, **OpenDocument (`.ods`, `.ots`, `.fods`)**, **Excel 97–2003 (`.xls`)**, **CSV/TSV**, **Symbolic Link (`.slk` with R1C1 formula preservation)**, **VisiCalc Data Interchange (`.dif`)**, **dBASE III+ (`.dbf`)**, **Lotus 1-2-3 (`.wk1`, `.wks`, `.123`)**, and **GNOME Gnumeric (`.gnumeric`)**, plus import for **Quattro Pro (`.wb2`, `.qpw`)** and **Apple Numbers (`.numbers`)**.
+
+```bash
+cd dtSheets && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtslides.png" width="40" height="40" align="absmiddle" alt="dtSlides icon" /> dtSlides
+
+**Folder:** [`./dtSlides/`](./dtSlides/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel` &nbsp;•&nbsp; **Stack:** Python 3 • GTK 3 (CDE Motif CSS) • Cairo • In-Process LibreOfficeKit 25.2 (`libmergedlo.so`)
+
+A full-featured CDE OSF/Motif clone of **LibreOffice Impress & Presenter** powered in-process by LibreOffice 25.2. Features a three-pane Presentation Studio (live `paintPartTile()` **Slide Sorter** thumbnail strip, interactive WYSIWYG **Slide Canvas** with 8-handle object resizing + `#FFF7E9` **Speaker Notes** drawer, and a **Layouts / 8 Master Themes / Slide Transitions** deck), plus a borderless `F5` **Fullscreen Cinema Show** and dual-window **Presenter Console**.
+
+<p align="center">
+  <img src="assets/screenshots/dtslides.png" alt="dtSlides running under CDE dtwm" width="880" />
+</p>
+
+### Highlights
+- **60 FPS Fullscreen Slide Show (`F5`) & Companion Presenter Console** — `_MOTIF_WM_HINTS` borderless fullscreen presentation engine with smooth Cairo transitions (`Fade`, `Push Left`, `Push Up`, `Wipe`, `Zoom`, `Dissolve`), glowing red **Laser Pointer (`L`)**, live **Presenter Ink Pen (`P`)**, Black/White screen blanking (`B`/`W`), and a companion **Presenter Console** showing Current Slide, Next Slide preview, scrollable Speaker Notes, and Elapsed Talk Timer.
+- **8 Master Color Themes, Smart Layouts & SVG Vector Charts** — One-click deck restyling across *CDE Crimson Executive*, *Solaris Slate & Cyan*, *Alpine Teal*, *Midnight Engineering Dark*, *Ivory Academic*, *Emerald Financial*, *Amber Broadcast*, and *Clean Blueprint*, plus built-in vector shapes, tables, and charts.
+- **Office 365, Keynote & Standalone HTML5 Export** — Open & Save As across **PowerPoint 2019/365 (`.pptx`, `.pptm`, `.ppsx`, `.potx`)**, **OpenDocument (`.odp`, `.otp`, `.fodp`)**, **PowerPoint 97–2003 (`.ppt`, `.pot`)**, **PDF**, **SVG**, **1920×1080 PNG/JPG**, and **zero-dependency interactive HTML5 web decks (`.html`)**, plus import for **Apple Keynote (`.key`)**, **ClarisWorks (`.cwk`)**, **StarImpress (`.sxi`, `.sdd`)**, **WordPerfect Graphics (`.wpg`)**, and **CGM (`.cgm`)**.
+
+```bash
+cd dtSlides && ./install.sh
+```
+
+
+---
+
+## <img src="assets/icons/dtpad.png" width="40" height="40" align="absmiddle" alt="dtPad icon" /> dtPad
+
+**Folder:** [`./dtPad/`](./dtPad/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel` &nbsp;•&nbsp; **Stack:** Python 3 • GTK 3 (CDE Motif CSS) • Cairo • XInput2 Wacom Digitizer • Vector PDF Engine
+
+A pen-first fullscreen ruled legal pad and vector drawing notebook crafted for convertible/tablet CDE workstations (such as Wacom-equipped Toughbooks), while transparently handing `dtpad -server` login session calls off to stock `/usr/dt/bin/dtpad`.
+
+<p align="center">
+  <img src="assets/screenshots/dtpad.png" alt="dtPad running under CDE dtwm" width="880" />
+</p>
+
+### Highlights
+- **4 Ruled Legal-Pad Themes & Blank Canvas Toggle** — Switch on the fly between *Pale Yellow*, *Crisp Bond White*, *Pale Pink*, and *Pale Blue* ruled paper (or toggle ruled lines off) without ever disturbing ink or objects.
+- **Pressure Ink, Highlighter, Vector Shapes, Textboxes & Image Paste** — Variable stroke ink, translucent highlighter, layer-aware eraser, draggable/resizable vector shapes (rectangles, rounded boxes, circles, ovals, arrows), textboxes (with 1-tap `dtOSK`), and `Ctrl+V` image paste.
+- **Multi-Page Vector `.pdf`, `.png` & `.dtpad` Export + Rotation Controls** — Saves lossless `.dtpad` JSON notebooks and multi-page vector PDFs, with built-in `0° / 90°L / 180° / 90°R` tablet rotation buttons wired to `dtRotate`.
+
+```bash
+cd dtPad && ./install.sh
+```
+---
+
+## <img src="assets/icons/dttask.png" width="40" height="40" align="absmiddle" alt="dtTask icon" /> dtTask
+
+**Folder:** [`./dtTask/`](./dtTask/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel / Ctrl+Alt+Delete` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • Xlib • `/proc` Telemetry
+
+An instant-launch (`<30 ms`) native C11 and OSF/Motif 2.3 `Ctrl+Alt+Delete` Task & Hung Program Manager engineered specifically for CDE (`dtwm`) and fullscreen X11/Wine gaming.
+
+<p align="center">
+  <img src="assets/screenshots/dttask.png" alt="dtTask running under CDE dtwm" width="880" />
+</p>
+
+### Highlights
+- **Genuine X11 Root-Stack Always-On-Top** — Raises cleanly above borderless/override-redirect fullscreen Wine games, occupies all CDE workspaces via `DtWsmOccupyAllWorkspaces`, and auto-clamps geometry even inside `640×480` / `800×600` modes.
+- **Window-to-PID Correlation** — Correlates live X11 windows (`_NET_WM_PID`, `WM_NAME`, `WM_CLASS`, and Wine `.exe` processes) with `/proc` CPU% and RSS memory.
+- **1-Click Hung App & Display Recovery** — Includes **End Task** (`WM_DELETE_WINDOW` + `SIGTERM`), **Force Kill (`-9`)**, **Click Window to Kill** (`XKillClient` crosshair picker), and **Reset Wine & Screen** (`wineserver -k` + native XRandR mode restoration).
+
+```bash
+cd dtTask && ./install.sh
+```
+---
+
+## <img src="assets/icons/dttray.png" width="40" height="40" align="absmiddle" alt="dtTray icon" /> dtTray
+
+**Folder:** [`./dtTray/`](./dtTray/) &nbsp;•&nbsp; **Front Panel:** `Embedded in Front Panel Switch` &nbsp;•&nbsp; **Stack:** C11 • Xlib • OSF/Motif ColorServer Integration
+
+Embeds a double-buffered X11 mini system tray and live scrolling CPU/Memory `perfmeter` directly into the bottom row of the CDE Front Panel `Switch` area beneath workspace buttons `[ One ]` and `[ Two ]`, resolving 3D bevel colors directly from CDE's active `ColorServer` / `Xrm` palette.
+
+<p align="center">
+  <img src="assets/screenshots/dttray.png" alt="dtTray embedded inside CDE Front Panel Switch" width="680" />
+</p>
+
+### Highlights
+- **Zero-Patch Native Front Panel Docking** — Reparents seamlessly into `dtwm`'s live `Switch` container while keeping `[ One ]` and `[ Two ]` side-by-side above it and locking the Front Panel centered at the bottom of the screen.
+- **5 Interactive Hardware & Telemetry Cells** — Live **Wi-Fi** (`dtWifi` / right-click `dtWWAN`), **Bluetooth** (`dtBluetooth` / right-click power toggle), **Volume** (`dtAudio` / wheel `±5%` / right-click mute), **Battery % & AC** (`dtPower`), and **Live CPU+RAM Perfmeter** (`dtPerf`).
+
+```bash
+cd dtTray && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtaudio.png" width="40" height="40" align="absmiddle" alt="dtAudio icon" /> dtAudio
+
+**Folder:** [`./dtAudio/`](./dtAudio/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel / dtTray` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • PipeWire (`wpctl`) • ALSA (`amixer`)
+
+A crisp dark OSF/Motif 2.3 multi-channel workstation audio mixer controlling PipeWire default output alongside hardware ALSA playback and microphone capture channels.
+
+<p align="center">
+  <img src="assets/screenshots/dtaudio.png" alt="dtAudio running under CDE dtwm" width="760" />
+</p>
+
+### Highlights
+- **Unified PipeWire + ALSA Channel Strip** — Dedicated vertical Motif faders and mute toggles for PipeWire Master Output, ALSA Master, Speaker, Headphone, PCM, Mic In, and Mic Boost.
+- **Hardware Auto-Mute & Speaker Test** — 1-click ALSA `Auto-Mute Mode` toggle and built-in acoustic channel verification.
+
+```bash
+cd dtAudio && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtwifi.png" width="40" height="40" align="absmiddle" alt="dtWifi icon" /> dtWifi
+
+**Folder:** [`./dtWifi/`](./dtWifi/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel / dtTray` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • NetworkManager (`nmcli`)
+
+A fast native C11 / OSF Motif 2.3 wireless scanner and connection manager for CDE powered by NetworkManager.
+
+<p align="center">
+  <img src="assets/screenshots/dtwifi.png" alt="dtWifi running under CDE dtwm" width="720" />
+</p>
+
+### Highlights
+- **Multi-BSSID Deduplication & Signal Bars** — Collapses mesh/multi-AP SSIDs to their strongest signal, displaying ASCII signal meters and WPA2/WPA3 security types.
+- **Non-Blocking Connect & Masked Passphrase Dialog** — Connects asynchronously via `nmcli` and prompts for WPA2/WPA3 secrets in a native Motif dialog only when needed, plus supports `--wifi-on` / `--wifi-off` CLI flags.
+
+```bash
+cd dtWifi && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtbluetooth.png" width="40" height="40" align="absmiddle" alt="dtBluetooth icon" /> dtBluetooth
+
+**Folder:** [`./dtBluetooth/`](./dtBluetooth/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel / dtTray` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • BlueZ (`bluetoothctl`)
+
+Native C11 / OSF Motif 2.3 Bluetooth peripheral manager for pairing and connecting A2DP headphones, keyboards, mice, and GNSS/TNC field gear under CDE.
+
+<p align="center">
+  <img src="assets/screenshots/dtbluetooth.png" alt="dtBluetooth running under CDE dtwm" width="720" />
+</p>
+
+### Highlights
+- **Live Adapter Control & Background Discovery** — Toggle adapter power (`--bt-on` / `--bt-off`), run non-blocking device discovery scans, and sort active/paired peripherals automatically.
+- **1-Click Pair, Trust, Connect & Remove** — Full lifecycle management over `bluetoothctl` without opening a terminal or GTK/GNOME applet.
+
+```bash
+cd dtBluetooth && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtvpn.png" width="40" height="40" align="absmiddle" alt="dtVPN icon" /> dtVPN
+
+**Folder:** [`./dtVPN/`](./dtVPN/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel / Workspace Menu` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • Xlib • WireGuard (`wg-quick` / `nmcli`)
+
+A compact native C11 / OSF Motif 2.3 WireGuard (`wg0`) tunnel controller with a live double-buffered RX/TX traffic strip-chart and dynamic minimized CDE desktop icon.
+
+<p align="center">
+  <img src="assets/screenshots/dtvpn.png" alt="dtVPN running under CDE dtwm" width="520" />
+</p>
+
+### Highlights
+- **1-Click `wg0` Tunnel Control** — Brings `wg0` up or down asynchronously via NetworkManager, passwordless `sudo -n wg-quick`, or PolicyKit `pkexec`, plus supports `--on`, `--off`, and `--toggle` CLI flags.
+- **Dynamic Green/Red Minimized `dtwm` Icon & Live Strip-Chart** — Updates `XWMHints` `IconPixmapHint` in real time so minimizing `dtVPN` onto the CDE desktop shows a bold **Green Padlock (`VPN: ON`)** or **Red Padlock (`VPN: OFF`)**.
+
+```bash
+cd dtVPN && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtpower.png" width="40" height="40" align="absmiddle" alt="dtPower icon" /> dtPower
+
+**Folder:** [`./dtPower/`](./dtPower/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel / dtTray` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • Linux `power_supply` / `backlight` / IIO ALS
+
+Native C11 / OSF Motif 2.3 battery telemetry, CPU power profile, and display backlight controller for mobile UNIX workstations.
+
+<p align="center">
+  <img src="assets/screenshots/dtpower.png" alt="dtPower running under CDE dtwm" width="720" />
+</p>
+
+### Highlights
+- **Real-Time Wattage & Charge Telemetry** — Reads `/sys/class/power_supply` voltage, watt draw, charge percentage, and AC mains status.
+- **Backlight Slider, ALS Auto-Brightness & Power Profiles** — Smooth hardware backlight slider (`--inc` / `--dec` hotkey support), Ambient Light Sensor (`ALS`) auto-brightness toggle, and `Power Saver` / `Balanced` / `Performance` profile switching.
+
+```bash
+cd dtPower && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtdrives.png" width="40" height="40" align="absmiddle" alt="dtDrives icon" /> dtDrives
+
+**Folder:** [`./dtDrives/`](./dtDrives/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • `AF_NETLINK` Kernel Uevents • `udisksctl`
+
+Pairs a native C11 / OSF Motif 2.3 removable media mounter (`cde-drives` / `dtDrives`) with an event-driven `AF_NETLINK` (`NETLINK_KOBJECT_UEVENT`) USB & SD/MMC automounter daemon (`cde-automount`).
+
+<p align="center">
+  <img src="assets/screenshots/dtdrives.png" alt="dtDrives running under CDE dtwm" width="760" />
+</p>
+
+### Highlights
+- **Zero-Polling Kernel Netlink Automounter (`cde-automount`)** — Listens directly to kernel block uevents with `0%` idle CPU, mounting hot-plugged USB sticks and SDXC cards via `udisksctl` and firing a `dtNotify` toast while respecting manual unmounts via kernel `diskseq` tracking.
+- **1-Click Mount, Safe Eject & Open in `dtfile`** — Inspect device paths, sizes, filesystems, labels, and mountpoints, then open directly in CDE File Manager (`dtfile`) or power down USB enclosures safely.
+
+```bash
+cd dtDrives && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtshot.png" width="40" height="40" align="absmiddle" alt="dtShot icon" /> dtShot
+
+**Folder:** [`./dtShot/`](./dtShot/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • Xlib • `libpng`
+
+A fast C11 / Xlib screenshot and vector callout markup utility for CDE.
+
+<p align="center">
+  <img src="assets/screenshots/dtshot.png" alt="dtShot running under CDE dtwm" width="820" />
+</p>
+
+### Highlights
+- **Full-Screen & Crosshair Rubber-Band Capture (`--region`)** — Grabs crisp 24-bit root or region XImages directly via Xlib and writes lossless PNGs to `~/Pictures/Screenshots`.
+- **Interactive Vector Arrow & Box Callouts** — Draw Red, Cyan, or Amber vector arrows and bounding boxes with multi-step Undo, then save PNG or hand off in one click to `dtPics` or `dtPaint`.
+
+```bash
+cd dtShot && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtnotify.png" width="40" height="40" align="absmiddle" alt="dtNotify icon" /> dtNotify
+
+**Folder:** [`./dtNotify/`](./dtNotify/) &nbsp;•&nbsp; **Front Panel:** `Background Session Daemon` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • `libdbus-1` (`org.freedesktop.Notifications`)
+
+A lightweight C11 and OSF/Motif 2.3 implementation of the Freedesktop D-Bus Desktop Notifications specification (`org.freedesktop.Notifications`).
+
+<p align="center">
+  <img src="assets/screenshots/dtnotify.png" alt="dtNotify rendering a 3D beveled Motif D-Bus toast" width="520" />
+</p>
+
+### Highlights
+- **Non-Focus-Stealing 3D Beveled Motif Toast Popups** — Stacks up to 4 concurrent `override_redirect` dark Motif notification cards in the top-right corner with cyan accent bars, click-to-dismiss, and automatic timeout expiry.
+- **Zero Heavy Dependencies** — Binds `libdbus-1.so.3` dynamically in pure C (`<55 KB` binary) so `notify-send`, browsers, `dtDrives`, and `dtWallpaper` work natively under CDE.
+
+```bash
+cd dtNotify && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtosk.png" width="40" height="40" align="absmiddle" alt="dtOSK icon" /> dtOSK
+
+**Folder:** [`./dtOSK/`](./dtOSK/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • X11 `XTestFakeKeyEvent` (`libXtst`)
+
+A focus-safe native C11 / OSF Motif 2.3 on-screen keyboard designed for touchscreen and stylus-driven CDE workstations.
+
+<p align="center">
+  <img src="assets/screenshots/dtosk.png" alt="dtOSK running under CDE dtwm" width="840" />
+</p>
+
+### Highlights
+- **True `XWMHints(input = False)` Focus Preservation** — Tapping keys on `dtOSK` never steals X11 input focus away from `dtTerm`, `dtWrite`, `dtMail`, or web browsers.
+- **Full QWERTY + Sticky Modifiers** — Includes `Esc`, navigation arrows, `Tab`, `Caps`, sticky one-shot `Shift` / `Ctrl` / `Alt` / `Super` modifiers, and synthesized `XTestFakeKeyEvent` keystrokes.
+
+```bash
+cd dtOSK && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtpen.png" width="40" height="40" align="absmiddle" alt="dtPen icon" /> dtPen
+
+**Folder:** [`./dtPen/`](./dtPen/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • Xlib • `libpng` • `xsetwacom`
+
+Native C11 / OSF Motif 2.3 Wacom digitizer calibration utility and zero-latency Xlib vector ink scratchpad.
+
+<p align="center">
+  <img src="assets/screenshots/dtpen.png" alt="dtPen running under CDE dtwm" width="780" />
+</p>
+
+### Highlights
+- **1-Click Wacom Pressure & Palm-Rejection Tuning** — Switches `xsetwacom` stylus pressure curves (`Soft`, `Balanced`, `Firm`) and toggles capacitive finger touch on/off for rock-solid palm rejection.
+- **Engineering Dark-Grid Vector Scratchpad** — Multi-color (`Cyan`, `White`, `Amber`, `Red`, `Green`) and multi-width (`Fine`, `Med`, `Bold`) stroke engine with Undo and direct 24-bit PNG export.
+
+```bash
+cd dtPen && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtrotate.png" width="40" height="40" align="absmiddle" alt="dtRotate icon" /> dtRotate
+
+**Folder:** [`./dtRotate/`](./dtRotate/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel / Workspace Menu` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • `xrandr` • `xsetwacom` • Linux IIO `pthread` Daemon
+
+Synchronizes XRandR screen rotation (`0°`, `90° CCW`, `180°`, `90° CW`), Wacom stylus/multitouch input coordinate matrices, touchpad palm-disable, and CDE wallpaper scaling, paired with the `cde-autohw-daemon` IIO accelerometer auto-rotation daemon.
+
+<p align="center">
+  <img src="assets/screenshots/dtrotate.png" alt="dtRotate running under CDE dtwm" width="720" />
+</p>
+
+### Highlights
+- **Synchronized Display + Digitizer Matrix Rotation** — Keeps stylus, touchscreen, external monitors (`--auto-display`), and CDE backdrops aligned across landscape and portrait tablet orientations.
+- **Threaded IIO Hardware Daemon (`cde-autohw-daemon`)** — Polls 3-axis accelerometer orientation and ROHM USB HID ambient light sensors on separate threads so UI controls stay instantaneous.
+
+```bash
+cd dtRotate && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtsensors.png" width="40" height="40" align="absmiddle" alt="dtSensors icon" /> dtSensors
+
+**Folder:** [`./dtSensors/`](./dtSensors/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • Double-Buffered Xlib • Linux IIO & `hwmon`
+
+An avionics-inspired C11 / Xlib / OSF Motif 2.3 hardware sensor and attitude instrumentation deck reading Linux Industrial I/O (`/sys/bus/iio/devices`) and thermal sensors in real time.
+
+<p align="center">
+  <img src="assets/screenshots/dtsensors.png" alt="dtSensors running under CDE dtwm" width="820" />
+</p>
+
+### Highlights
+- **Live Artificial Horizon & Tilt-Compensated Magnetic Compass** — Renders a 20 FPS pitch/roll attitude indicator (with zero-offset calibration) alongside a 360° compass rose and cardinal heading readout.
+- **Ambient Light Lux, 3D Gyroscope & Thermal Deck** — Displays live illuminance (`lux`), 3-axis accelerometer/gyroscope vectors, CPU/PCH package temperatures, and battery wattage.
+
+```bash
+cd dtSensors && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtwwan.png" width="40" height="40" align="absmiddle" alt="dtWWAN icon" /> dtWWAN
+
+**Folder:** [`./dtWWAN/`](./dtWWAN/) &nbsp;•&nbsp; **Front Panel:** `Radio Apps Subpanel / dtTray` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • ModemManager (`mmcli`)
+
+Native C11 / OSF Motif 2.3 4G LTE cellular transceiver, SMS, and GNSS/GPS field console powered by ModemManager.
+
+<p align="center">
+  <img src="assets/screenshots/dtwwan.png" alt="dtWWAN running under CDE dtwm" width="760" />
+</p>
+
+### Highlights
+- **Cellular Transceiver & Signal Telemetry** — Displays carrier, access technology (`LTE`/`HSPA`), signal quality bar, IMEI, and 1-click radio/WWAN connection controls.
+- **Integrated GNSS/GPS Fix & SIM SMS Reader** — Streams live 3D GPS latitude, longitude, altitude, and UTC fix timestamps (with 1-click clipboard copy) alongside stored modem/SIM SMS messages.
+
+```bash
+cd dtWWAN && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtperf.png" width="40" height="40" align="absmiddle" alt="dtPerf icon" /> dtPerf
+
+**Folder:** [`./dtPerf/`](./dtPerf/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel / dtTray Perfmeter` &nbsp;•&nbsp; **Stack:** C11 • OSF/Motif 2.3 (`libXm`) • Double-Buffered Xlib • `/proc` Telemetry
+
+A fast C11 / Xlib / OSF Motif 2.3 workstation performance monitor inspired by SGI IRIX `gr_osview` and Sun CDE `perfmeter`.
+
+<p align="center">
+  <img src="assets/screenshots/dtperf.png" alt="dtPerf running under CDE dtwm" width="780" />
+</p>
+
+### Highlights
+- **Triple Oscilloscope Strip-Charts + Per-Core Bars** — Tracks **CPU Utilization** (`User` + `Kernel` overlay), **Physical Memory & Swap**, and auto-ranging **Network Throughput (`RX`/`TX`)** above individual per-core bar meters.
+- **Selectable `0.5s` / `1.0s` / `2.0s` Cadence** — Launches standalone or with a single click on the embedded `dtTray` Front Panel perfmeter.
+
+```bash
+cd dtPerf && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtsaver.png" width="40" height="40" align="absmiddle" alt="dtSaver icon" /> dtSaver
+
+**Folder:** [`./dtSaver/`](./dtSaver/) &nbsp;•&nbsp; **Front Panel:** `CDE Style Manager -> Screen` &nbsp;•&nbsp; **Stack:** C11 • Xlib / `Xrender` / `libXss` • CDE `libDtSvc` (`DtSaverGetWindows`) • POSIX `/dev/shm`
+
+Native C11 screensaver and staged display-power suite integrating directly with CDE `dtsession` and **Style Manager -> Screen**:
+
+<p align="center">
+  <img src="assets/screenshots/dtsaver.png" alt="dtSaver 3D wireframe terrain HUD running under CDE dtwm" width="820" />
+</p>
+
+### Highlights
+- **3D Perspective Wireframe Terrain & Telemetry HUD (`cde-saver-hud`)** — Renders a synth/SGI 3D terrain flyover with a live clock, battery, load-average, thermal, and magnetic heading HUD inside `dtsession` lock windows, Style Manager preview boxes, or standalone (`--window`).
+- **Boot-Persistent `/dev/shm` ESPHamClock Saver & Staged Idle Controller (`cde-hamclock-saver` + `cde-hamclock-mgr`)** — Streams a headless `1600×960` `ESPHamClock` framebuffer over shared memory (with interactive Unix-socket mouse/keyboard passthrough) and enforces staged `15m` unlocked saver, `20m` backlight dim, and `30m` `LockDisplay` + DPMS power-off.
+
+```bash
+cd dtSaver && ./install.sh
+```
+---
+
+## <img src="assets/icons/dtwallpaper.png" width="40" height="40" align="absmiddle" alt="dtWallpaper icon" /> dtWallpaper
+
+**Folder:** [`./dtWallpaper/`](./dtWallpaper/) &nbsp;•&nbsp; **Front Panel:** `Utilities Subpanel / Workspace Menu` &nbsp;•&nbsp; **Stack:** Python 3 • `ctypes` `libX11` / `libXm` / `libDtSvc` • CDE `dtksh` Motif Dialog
+
+An atomic, zero-flicker daily Bing wallpaper engine built specifically for CDE's multi-workspace `DtWsm` backdrop architecture.
+
+<p align="center">
+  <img src="assets/screenshots/dtwallpaper.png" alt="dtWallpaper backdrop and Motif info dialog under CDE dtwm" width="820" />
+</p>
+
+### Highlights
+- **Atomic `RetainPermanent` X11 Pixmap Swap** — Paints 24-bit scaled backdrops directly onto `dtwm`'s per-workspace backdrop windows with zero grey-screen lag on login or wake (`--auto` / `--reapply`).
+- **Offline Archive Navigation & Favorite Lock** — Browse `--prev` / `--next` across cached wallpapers even when offline, lock favorites with `--toggle-keep`, and inspect photo metadata via `--info`.
+
+```bash
+cd dtWallpaper && ./install.sh
+```
+---
+
+## Companion Architecture Packs: [`dtSubpanel/`](./dtSubpanel/) & [`dtSession/`](./dtSession/)
+
+Alongside the 47 applications above, `./install-all.sh` builds and installs two native C11 / `LD_PRELOAD` CDE session infrastructure packs:
+- **[`dtSubpanel/`](./dtSubpanel/)** (`libdtwm_subpanel_cols.so` + `dtwm-wrapper`) — Automatically reflows tall CDE Front Panel subpanels (such as **Utilities**) into balanced multi-column grids that never overlap the main Front Panel.
+- **[`dtSession/`](./dtSession/)** (`libdtterm_smartclip.so`, `libdtsession_lockwake.so`, `cde-restart-wm`, `cde-apply-layout`, `vscode-cde-wm`, plus sanitized `dtwmrc.sample` & `sessionetc.sample`) — Adds smart `Ctrl+C`/`Ctrl+V` clipboard support to stock `dtterm`, DPMS display wake on lock-screen input, zero-confirm `dtwm` restarts, and native 3D beveled Motif resize borders for Visual Studio Code under `dtwm`.
 
 ---
 

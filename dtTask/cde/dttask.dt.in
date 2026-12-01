@@ -1,0 +1,14 @@
+# ##########################################################################
+# dtTask CDE Action Definition
+# ##########################################################################
+set DtDbVersion=1.0
+
+ACTION dtTask
+{
+    LABEL           Task Manager
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    ICON            dttask
+    EXEC_STRING     __HOME__/.local/bin/dtTask
+    DESCRIPTION     dtTask — Native OSF/Motif Always-On-Top Task & Hung Program Manager for CDE.
+}

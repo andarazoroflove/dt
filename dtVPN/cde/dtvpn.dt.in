@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtVPN
+{
+    LABEL           dtVPN
+    ICON            dtvpn
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-vpn-manager
+    DESCRIPTION     dtVPN — Native OSF/Motif WireGuard Tunnel Controller & Live Strip-Chart for CDE.
+}

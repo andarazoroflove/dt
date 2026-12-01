@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtPen
+{
+    LABEL           dtPen
+    ICON            dtpen
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-pen-pad
+    DESCRIPTION     dtPen — Native OSF/Motif Wacom Stylus Tuner & Vector Ink Scratchpad for CDE.
+}

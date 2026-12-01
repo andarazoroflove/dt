@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtOSK
+{
+    LABEL           dtOSK
+    ICON            dtosk
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-osk
+    DESCRIPTION     dtOSK — Focus-Safe Native OSF/Motif On-Screen Keyboard for CDE.
+}

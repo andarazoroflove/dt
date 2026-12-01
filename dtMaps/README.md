@@ -2,7 +2,7 @@
 
 **Tactical Amateur Radio GridTracker, Multi-Mode Slippy Atlas & Live PSKReporter Propagation Map for CDE**
 
-`dtMaps` brings an authentic OSF/Motif-beveled cartographic workstation and live HF/VHF propagation display to the Common Desktop Environment (`Utilities` / `Applications` subpanel). Pre-configured out of the box for **`W1AW` (`FN31pr` — Newington, CT)** with editable station settings stored in `~/.config/dtmaps/config.json`.
+`dtMaps` brings an authentic OSF/Motif-beveled cartographic workstation and live HF/VHF propagation display to the Common Desktop Environment (`Radio Apps` / `Style` subpanel). Pre-configured out of the box for **`W1AW` (`FN31pr` — Newington, CT)** with editable station settings stored in `~/.config/dtmaps/config.json`.
 
 ## Highlights
 

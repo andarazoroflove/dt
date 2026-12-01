@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtPerf
+{
+    LABEL           dtPerf
+    ICON            dtperf
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-sysmon
+    DESCRIPTION     dtPerf — SGI gr_osview / Sun perfmeter Multi-Core & Strip-Chart Monitor for CDE.
+}

@@ -1,0 +1,957 @@
+#!/usr/bin/env python3
+"""
+cde-bing-wallpaper: Native Common Desktop Environment (CDE) Bing Wallpaper updater.
+
+Features:
+- Fetches daily wallpapers from Bing's HPImageArchive JSON feed (8-day archive)
+- Instant startup/wake restore of the last cached wallpaper BEFORE any network wait
+  (eliminates morning grey-screen lag while Wi-Fi reconnects or when offline)
+- Offline-safe: if offline or download fails, the last wallpaper stays untouched
+- Fixed chronological Previous (--prev, older) and Next (--next, newer) navigation
+  that works both online and offline across cached wallpapers
+- Persistent "Keep This Wallpaper" (--keep / --unkeep / --toggle-keep) lock so
+  daily automatic timer updates won't replace a favorite wallpaper
+- Zero-flicker atomic X11 pixmap swap across all CDE workspaces + Motif info/keep dialog
+"""
+
+import argparse
+import ctypes
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+BING_API_URL = "https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=en-US"
+BING_BASE_URL = "https://www.bing.com"
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) CDE-BingWallpaper/2.0"
+
+DTWSM_BACKDROP_IMAGETYPE_FILL = 3
+XM_UNSPECIFIED_PIXMAP = 2
+RETAIN_PERMANENT = 1
+ZPIXMAP = 2
+XA_PIXMAP = 20
+PROP_MODE_REPLACE = 0
+
+
+class DtWsmWorkspaceInfo(ctypes.Structure):
+    _fields_ = [
+        ("workspace", ctypes.c_ulong),
+        ("bg", ctypes.c_ulong),
+        ("fg", ctypes.c_ulong),
+        ("backdropName", ctypes.c_ulong),
+        ("colorSetId", ctypes.c_int),
+        ("pchTitle", ctypes.c_char_p),
+        ("backdropWindows", ctypes.POINTER(ctypes.c_ulong)),
+        ("numBackdropWindows", ctypes.c_int),
+        ("imageType", ctypes.c_int),
+    ]
+
+
+def ensure_x11_env() -> None:
+    uid = os.getuid()
+    if not os.environ.get("DISPLAY"):
+        os.environ["DISPLAY"] = ":0"
+    if not os.environ.get("XAUTHORITY"):
+        candidates = [
+            Path(f"/run/user/{uid}/gdm/Xauthority"),
+            Path.home() / ".Xauthority",
+        ]
+        for cand in candidates:
+            if cand.exists():
+                os.environ["XAUTHORITY"] = str(cand)
+                break
+
+
+def send_cde_notification(title: str, body: str) -> None:
+    ensure_x11_env()
+    if not os.environ.get("DISPLAY"):
+        return
+    notify_send = Path("/usr/bin/notify-send")
+    if notify_send.is_file():
+        subprocess.run(
+            [str(notify_send), "-a", "Bing Wallpaper", title, body],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+
+
+def load_json_safe(path: Path, default):
+    if not path.is_file():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def save_json_atomic(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    tmp.replace(path)
+
+
+def fetch_bing_feed(wait_network: bool = False, feed_cache: Path | None = None) -> list[dict]:
+    attempts = 6 if wait_network else 2
+    last_err = None
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(BING_API_URL, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                images = data.get("images") or []
+                if images:
+                    if feed_cache is not None:
+                        save_json_atomic(feed_cache, images)
+                    return images
+        except Exception as exc:
+            last_err = exc
+            if attempt + 1 < attempts:
+                time.sleep(min(4 * (attempt + 1), 15))
+    raise RuntimeError(f"Could not fetch Bing wallpaper feed: {last_err}")
+
+
+def download_bytes(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        return resp.read()
+
+
+def slugify(text: str) -> str:
+    s = re.sub(r"[^A-Za-z0-9]+", "_", text).strip("_")
+    return s[:28] or "Wallpaper"
+
+
+def entry_dest_path(entry: dict, backdrop_dir: Path) -> Path:
+    if entry.get("local_path"):
+        return Path(entry["local_path"])
+    startdate = entry.get("startdate", time.strftime("%Y%m%d"))
+    urlbase = entry.get("urlbase", "")
+    fallback_url = entry.get("url", "")
+    title = entry.get("title") or "Bing"
+    short_hash = hashlib.sha256((urlbase or fallback_url or title).encode("utf-8")).hexdigest()[:8]
+    stem = f"Bing_{startdate}_{slugify(title)}_{short_hash}"
+    return backdrop_dir / f"{stem}.jpg"
+
+
+def prepare_backdrop_image(entry: dict, backdrop_dir: Path, allow_download: bool = True) -> Path:
+    backdrop_dir.mkdir(parents=True, exist_ok=True)
+    dest_jpg = entry_dest_path(entry, backdrop_dir)
+
+    if dest_jpg.is_file() and dest_jpg.stat().st_size > 10_000:
+        return dest_jpg
+
+    if not allow_download:
+        raise RuntimeError(f"Cached image not found offline: {dest_jpg}")
+
+    urlbase = entry.get("urlbase", "")
+    fallback_url = entry.get("url", "")
+    urls_to_try = []
+    if urlbase:
+        urls_to_try.append(f"{BING_BASE_URL}{urlbase}_UHD.jpg")
+        urls_to_try.append(f"{BING_BASE_URL}{urlbase}_1920x1080.jpg")
+    if fallback_url:
+        urls_to_try.append(
+            fallback_url if fallback_url.startswith("http") else f"{BING_BASE_URL}{fallback_url}"
+        )
+
+    raw_bytes = None
+    for candidate_url in urls_to_try:
+        try:
+            raw_bytes = download_bytes(candidate_url)
+            if raw_bytes and len(raw_bytes) > 10_000:
+                break
+        except Exception:
+            continue
+
+    if not raw_bytes:
+        raise RuntimeError("Failed to download Bing wallpaper image")
+
+    with tempfile.NamedTemporaryFile(dir=backdrop_dir, suffix=".img", delete=False) as tmp_in:
+        tmp_in.write(raw_bytes)
+        tmp_in_path = Path(tmp_in.name)
+
+    tmp_out_path = backdrop_dir / f".{dest_jpg.stem}.tmp.jpg"
+    try:
+        # Normalize to 3-channel sRGB baseline JPEG (max 1920x1200) so Motif's
+        # _XmJpegGetImage handles both color and B&W Bing photos cleanly.
+        subprocess.run(
+            [
+                "/usr/bin/convert",
+                str(tmp_in_path),
+                "-resize",
+                "1920x1200>",
+                "-colorspace",
+                "sRGB",
+                "-type",
+                "TrueColor",
+                "-interlace",
+                "none",
+                "-quality",
+                "93",
+                str(tmp_out_path),
+            ],
+            check=True,
+        )
+        if not tmp_out_path.is_file() or tmp_out_path.stat().st_size <= 10_000:
+            raise RuntimeError("Converted wallpaper image is empty or invalid")
+        tmp_out_path.replace(dest_jpg)
+    finally:
+        tmp_in_path.unlink(missing_ok=True)
+        tmp_out_path.unlink(missing_ok=True)
+
+    return dest_jpg
+
+
+def build_wallpaper_catalog(
+    feed_images: list[dict],
+    backdrop_dir: Path,
+    titles_map: dict[str, str],
+) -> list[dict]:
+    """
+    Build a unified newest->oldest catalog combining Bing feed entries
+    and any additional locally cached ~/.dt/backdrops/Bing_*.jpg files.
+    """
+    catalog: list[dict] = []
+    seen_paths: set[str] = set()
+
+    for img in feed_images:
+        dest = entry_dest_path(img, backdrop_dir)
+        item = dict(img)
+        item["local_path"] = str(dest)
+        item["is_cached"] = dest.is_file() and dest.stat().st_size > 10_000
+        catalog.append(item)
+        seen_paths.add(str(dest))
+
+    # Append any locally cached Bing_*.jpg files not currently in the 8-day feed
+    if backdrop_dir.is_dir():
+        local_files = sorted(
+            backdrop_dir.glob("Bing_*.jpg"),
+            key=lambda p: p.name,
+            reverse=True,
+        )
+        for p in local_files:
+            if str(p) in seen_paths or p.stat().st_size <= 10_000:
+                continue
+            m = re.match(r"^Bing_(\d{8})_(.+)_[0-9a-f]{8}$", p.stem)
+            startdate = m.group(1) if m else ""
+            raw_title = m.group(2).replace("_", " ") if m else p.stem
+            pretty = titles_map.get(p.stem, "")
+            if ": " in pretty:
+                raw_title = pretty.split(": ", 1)[1]
+            catalog.append({
+                "startdate": startdate,
+                "title": raw_title,
+                "copyright": "Cached local Bing wallpaper",
+                "urlbase": "",
+                "local_path": str(p),
+                "is_cached": True,
+            })
+            seen_paths.add(str(p))
+
+    return catalog
+
+
+def find_current_catalog_index(catalog: list[dict], meta: dict) -> int:
+    if not catalog:
+        return 0
+    cur_path = meta.get("path", "")
+    cur_urlbase = meta.get("urlbase", "")
+    cur_date = meta.get("startdate", "")
+
+    for i, item in enumerate(catalog):
+        if cur_path and item.get("local_path") == cur_path:
+            return i
+    for i, item in enumerate(catalog):
+        if cur_urlbase and item.get("urlbase") == cur_urlbase:
+            return i
+    for i, item in enumerate(catalog):
+        if cur_date and item.get("startdate") == cur_date:
+            return i
+
+    try:
+        idx = int(meta.get("index", 0))
+        if 0 <= idx < len(catalog):
+            return idx
+    except Exception:
+        pass
+    return 0
+
+
+def find_last_cached_wallpaper(state_dir: Path, backdrop_dir: Path, meta: dict) -> Path | None:
+    candidates: list[Path] = []
+    if meta.get("pinned") and meta.get("pinned_path"):
+        candidates.append(Path(meta["pinned_path"]))
+    if meta.get("path"):
+        candidates.append(Path(meta["path"]))
+    cur_link = state_dir / "current.jpg"
+    if cur_link.exists():
+        try:
+            candidates.append(cur_link.resolve())
+        except Exception:
+            pass
+    if backdrop_dir.is_dir():
+        candidates.extend(
+            sorted(backdrop_dir.glob("Bing_*.jpg"), key=lambda p: p.name, reverse=True)
+        )
+
+    for cand in candidates:
+        if cand.is_file() and cand.stat().st_size > 10_000:
+            return cand
+    return None
+
+
+def update_backdrop_descriptions_and_prune(
+    backdrop_dir: Path,
+    state_dir: Path,
+    keep: int = 16,
+    protected_paths: set[Path] | None = None,
+) -> None:
+    protected = {p.resolve() for p in (protected_paths or set()) if p.exists()}
+    bing_files = sorted(
+        backdrop_dir.glob("Bing_*.jpg"),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    kept_files: list[Path] = []
+    for idx, f in enumerate(bing_files):
+        if idx < keep or f.resolve() in protected:
+            kept_files.append(f)
+        else:
+            f.unlink(missing_ok=True)
+
+    titles_map: dict[str, str] = load_json_safe(state_dir / "titles.json", {})
+
+    desc_path = backdrop_dir / "desc.backdrops"
+    existing_lines: list[str] = []
+    if desc_path.exists():
+        for line in desc_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not line.startswith("Backdrops*Bing_"):
+                existing_lines.append(line)
+
+    active_stems = {p.stem for p in kept_files}
+    for stem in sorted(active_stems, reverse=True):
+        label = titles_map.get(stem, stem.replace("_", " "))
+        existing_lines.append(f"Backdrops*{stem}: {label}")
+
+    desc_path.write_text("\n".join(existing_lines).strip() + "\n", encoding="utf-8")
+
+
+def apply_cde_backdrop(jpg_path: Path) -> None:
+    if not jpg_path.is_file() or jpg_path.stat().st_size <= 10_000:
+        raise RuntimeError(f"Refusing to apply missing or empty backdrop: {jpg_path}")
+
+    ensure_x11_env()
+
+    for preload_lib in (
+        "libX11.so.6",
+        "libXext.so.6",
+        "libXinerama.so.1",
+        "libICE.so.6",
+        "libSM.so.6",
+        "libXt.so.6",
+        "libXm.so.4",
+        "/usr/dt/lib/libDtXinerama.so.2",
+        "/usr/dt/lib/libtt.so.2",
+    ):
+        ctypes.CDLL(preload_lib, mode=ctypes.RTLD_GLOBAL)
+
+    x11 = ctypes.CDLL("libX11.so.6", mode=ctypes.RTLD_GLOBAL)
+    xt = ctypes.CDLL("libXt.so.6", mode=ctypes.RTLD_GLOBAL)
+    dtsvc = ctypes.CDLL("/usr/dt/lib/libDtSvc.so.2", mode=ctypes.RTLD_GLOBAL)
+
+    # Prevent transient X11 errors (e.g. cleaning up stale pixmap XIDs) from aborting
+    XErrorHandler = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p)
+    _ignore_x_error = XErrorHandler(lambda _dpy, _err: 0)
+    x11.XSetErrorHandler.argtypes = [XErrorHandler]
+    x11.XSetErrorHandler.restype = ctypes.c_void_p
+    x11.XSetErrorHandler(_ignore_x_error)
+
+    xt.XtToolkitInitialize.argtypes = []
+    xt.XtToolkitInitialize.restype = None
+    xt.XtToolkitInitialize()
+
+    x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
+    x11.XOpenDisplay.restype = ctypes.c_void_p
+    x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
+    x11.XCloseDisplay.restype = ctypes.c_int
+    x11.XDefaultScreen.argtypes = [ctypes.c_void_p]
+    x11.XDefaultScreen.restype = ctypes.c_int
+    x11.XRootWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    x11.XRootWindow.restype = ctypes.c_ulong
+    x11.XDisplayWidth.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    x11.XDisplayWidth.restype = ctypes.c_int
+    x11.XDisplayHeight.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    x11.XDisplayHeight.restype = ctypes.c_int
+    x11.XDefaultDepth.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    x11.XDefaultDepth.restype = ctypes.c_int
+    x11.XDefaultVisual.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    x11.XDefaultVisual.restype = ctypes.c_void_p
+    x11.XDefaultGC.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    x11.XDefaultGC.restype = ctypes.c_void_p
+    x11.XSync.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    x11.XSync.restype = ctypes.c_int
+    x11.XFlush.argtypes = [ctypes.c_void_p]
+    x11.XFlush.restype = ctypes.c_int
+    x11.XGetAtomName.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+    x11.XGetAtomName.restype = ctypes.c_void_p
+    x11.XFree.argtypes = [ctypes.c_void_p]
+    x11.XFree.restype = ctypes.c_int
+    x11.XInternAtom.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+    x11.XInternAtom.restype = ctypes.c_ulong
+    x11.XGetWindowProperty.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.c_ulong,
+        ctypes.c_long,
+        ctypes.c_long,
+        ctypes.c_int,
+        ctypes.c_ulong,
+        ctypes.POINTER(ctypes.c_ulong),
+        ctypes.POINTER(ctypes.c_int),
+        ctypes.POINTER(ctypes.c_ulong),
+        ctypes.POINTER(ctypes.c_ulong),
+        ctypes.POINTER(ctypes.c_void_p),
+    ]
+    x11.XGetWindowProperty.restype = ctypes.c_int
+    x11.XChangeProperty.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.c_ulong,
+        ctypes.c_ulong,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_void_p,
+        ctypes.c_int,
+    ]
+    x11.XChangeProperty.restype = ctypes.c_int
+    x11.XKillClient.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+    x11.XKillClient.restype = ctypes.c_int
+    x11.XSetCloseDownMode.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    x11.XSetCloseDownMode.restype = ctypes.c_int
+    x11.XCreatePixmap.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.c_uint,
+        ctypes.c_uint,
+        ctypes.c_uint,
+    ]
+    x11.XCreatePixmap.restype = ctypes.c_ulong
+    x11.XCreateImage.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_void_p,
+        ctypes.c_uint,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.c_uint,
+        ctypes.c_uint,
+        ctypes.c_int,
+        ctypes.c_int,
+    ]
+    x11.XCreateImage.restype = ctypes.c_void_p
+    x11.XPutImage.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.c_void_p,
+        ctypes.c_void_p,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_uint,
+        ctypes.c_uint,
+    ]
+    x11.XPutImage.restype = ctypes.c_int
+    x11.XSetWindowBackgroundPixmap.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.c_ulong,
+    ]
+    x11.XSetWindowBackgroundPixmap.restype = ctypes.c_int
+    x11.XClearWindow.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+    x11.XClearWindow.restype = ctypes.c_int
+
+    dtsvc._DtWsmChangeBackdrop.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.c_char_p,
+        ctypes.c_ulong,
+        ctypes.c_int,
+    ]
+    dtsvc._DtWsmChangeBackdrop.restype = ctypes.c_int
+    dtsvc.DtWsmGetCurrentWorkspace.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.POINTER(ctypes.c_ulong),
+    ]
+    dtsvc.DtWsmGetCurrentWorkspace.restype = ctypes.c_int
+    dtsvc.DtWsmGetWorkspaceList.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.POINTER(ctypes.POINTER(ctypes.c_ulong)),
+        ctypes.POINTER(ctypes.c_int),
+    ]
+    dtsvc.DtWsmGetWorkspaceList.restype = ctypes.c_int
+    dtsvc.DtWsmGetWorkspaceInfo.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.c_ulong,
+        ctypes.POINTER(ctypes.POINTER(DtWsmWorkspaceInfo)),
+    ]
+    dtsvc.DtWsmGetWorkspaceInfo.restype = ctypes.c_int
+    dtsvc.DtWsmFreeWorkspaceInfo.argtypes = [ctypes.POINTER(DtWsmWorkspaceInfo)]
+    dtsvc.DtWsmFreeWorkspaceInfo.restype = None
+    dtsvc._DtAddToResource.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    dtsvc._DtAddToResource.restype = None
+
+    dpy = x11.XOpenDisplay(None)
+    if not dpy:
+        raise RuntimeError(f"Cannot open X11 display {os.environ.get('DISPLAY')}")
+
+    try:
+        screen = x11.XDefaultScreen(dpy)
+        root = x11.XRootWindow(dpy, screen)
+        width = x11.XDisplayWidth(dpy, screen)
+        height = x11.XDisplayHeight(dpy, screen)
+        depth = x11.XDefaultDepth(dpy, screen)
+
+        # 1. Tell dtwm natively to load & fill-scale the backdrop on the active workspace
+        dtsvc._DtWsmChangeBackdrop(
+            dpy,
+            root,
+            str(jpg_path).encode("utf-8"),
+            XM_UNSPECIFIED_PIXMAP,
+            DTWSM_BACKDROP_IMAGETYPE_FILL,
+        )
+        x11.XSync(dpy, 0)
+        time.sleep(0.15)
+
+        # 2. Query all CDE workspaces so inactive workspaces get updated seamlessly too
+        current_ws = ctypes.c_ulong(0)
+        dtsvc.DtWsmGetCurrentWorkspace(dpy, root, ctypes.byref(current_ws))
+
+        ws_list_ptr = ctypes.POINTER(ctypes.c_ulong)()
+        num_ws = ctypes.c_int(0)
+        ws_names: list[str] = []
+        inactive_backdrop_wins: list[int] = []
+
+        if dtsvc.DtWsmGetWorkspaceList(
+            dpy, root, ctypes.byref(ws_list_ptr), ctypes.byref(num_ws)
+        ) == 0 and num_ws.value > 0:
+            for i in range(num_ws.value):
+                ws_atom = ws_list_ptr[i]
+                atom_name_ptr = x11.XGetAtomName(dpy, ws_atom)
+                if atom_name_ptr:
+                    ws_name = ctypes.string_at(atom_name_ptr).decode("utf-8", errors="replace")
+                    ws_names.append(ws_name)
+                    x11.XFree(atom_name_ptr)
+
+                info_ptr = ctypes.POINTER(DtWsmWorkspaceInfo)()
+                if dtsvc.DtWsmGetWorkspaceInfo(
+                    dpy, root, ws_atom, ctypes.byref(info_ptr)
+                ) == 0 and info_ptr:
+                    info = info_ptr.contents
+                    if ws_atom != current_ws.value and info.numBackdropWindows > 0:
+                        for w_idx in range(info.numBackdropWindows):
+                            win_id = info.backdropWindows[w_idx]
+                            if win_id:
+                                inactive_backdrop_wins.append(win_id)
+                    dtsvc.DtWsmFreeWorkspaceInfo(info_ptr)
+            x11.XFree(ws_list_ptr)
+
+        # 3. Persist Dtwm*<screen>*<ws>*backdrop*image & imageType across all workspaces
+        if ws_names:
+            res_lines = []
+            for ws_name in ws_names:
+                res_lines.append(f"Dtwm*{screen}*{ws_name}*backdrop*image:  {jpg_path}")
+                res_lines.append(
+                    f"Dtwm*{screen}*{ws_name}*backdrop*imageType:  {DTWSM_BACKDROP_IMAGETYPE_FILL}"
+                )
+            res_payload = ("\n".join(res_lines) + "\n").encode("utf-8")
+            dtsvc._DtAddToResource(dpy, res_payload)
+            x11.XSync(dpy, 0)
+
+        # 4. Zero-flicker atomic Pixmap swap on root + inactive workspace backdrop windows
+        if depth >= 24:
+            raw_bgra = subprocess.check_output(
+                [
+                    "/usr/bin/convert",
+                    str(jpg_path),
+                    "-resize",
+                    f"{width}x{height}^",
+                    "-gravity",
+                    "center",
+                    "-extent",
+                    f"{width}x{height}",
+                    "-depth",
+                    "8",
+                    "bgra:-",
+                ]
+            )
+            dpy_retain = x11.XOpenDisplay(None)
+            if dpy_retain:
+                retain_atom = x11.XInternAtom(dpy_retain, b"_CDE_BING_PIXMAP", 0)
+                root_pmap_atom = x11.XInternAtom(dpy_retain, b"_XROOTPMAP_ID", 0)
+
+                # Record previous retained pixmap XID (release ONLY AFTER new pixmap is live!)
+                old_pmap = 0
+                actual_type = ctypes.c_ulong(0)
+                actual_format = ctypes.c_int(0)
+                nitems = ctypes.c_ulong(0)
+                bytes_after = ctypes.c_ulong(0)
+                prop_ptr = ctypes.c_void_p(0)
+                if (
+                    x11.XGetWindowProperty(
+                        dpy_retain,
+                        root,
+                        retain_atom,
+                        0,
+                        1,
+                        0,
+                        XA_PIXMAP,
+                        ctypes.byref(actual_type),
+                        ctypes.byref(actual_format),
+                        ctypes.byref(nitems),
+                        ctypes.byref(bytes_after),
+                        ctypes.byref(prop_ptr),
+                    )
+                    == 0
+                    and prop_ptr.value
+                ):
+                    if actual_type.value == XA_PIXMAP and nitems.value >= 1:
+                        old_pmap = ctypes.cast(
+                            prop_ptr, ctypes.POINTER(ctypes.c_ulong)
+                        )[0]
+                    x11.XFree(prop_ptr)
+
+                visual = x11.XDefaultVisual(dpy_retain, screen)
+                gc = x11.XDefaultGC(dpy_retain, screen)
+                pixmap = x11.XCreatePixmap(dpy_retain, root, width, height, depth)
+                buf = ctypes.create_string_buffer(raw_bgra, len(raw_bgra))
+                ximg = x11.XCreateImage(
+                    dpy_retain,
+                    visual,
+                    depth,
+                    ZPIXMAP,
+                    0,
+                    ctypes.cast(buf, ctypes.c_char_p),
+                    width,
+                    height,
+                    32,
+                    width * 4,
+                )
+                x11.XPutImage(dpy_retain, pixmap, gc, ximg, 0, 0, 0, 0, width, height)
+
+                pmap_val = ctypes.c_ulong(pixmap)
+                for atom in (retain_atom, root_pmap_atom):
+                    x11.XChangeProperty(
+                        dpy_retain,
+                        root,
+                        atom,
+                        XA_PIXMAP,
+                        32,
+                        PROP_MODE_REPLACE,
+                        ctypes.byref(pmap_val),
+                        1,
+                    )
+
+                x11.XSetWindowBackgroundPixmap(dpy_retain, root, pixmap)
+                x11.XClearWindow(dpy_retain, root)
+                for win_id in inactive_backdrop_wins:
+                    x11.XSetWindowBackgroundPixmap(dpy_retain, win_id, pixmap)
+                    x11.XClearWindow(dpy_retain, win_id)
+
+                x11.XSetCloseDownMode(dpy_retain, RETAIN_PERMANENT)
+                x11.XSync(dpy_retain, 0)
+
+                # Safe cleanup of previous pixmap client now that the new pixmap is painted
+                if old_pmap and old_pmap != pixmap:
+                    x11.XKillClient(dpy_retain, old_pmap)
+                    x11.XSync(dpy_retain, 0)
+
+                x11.XCloseDisplay(dpy_retain)
+    finally:
+        x11.XCloseDisplay(dpy)
+
+
+def set_keep_state(state_file: Path, state_dir: Path, backdrop_dir: Path, keep_on: bool) -> int:
+    meta = load_json_safe(state_file, {})
+    cur_path = find_last_cached_wallpaper(state_dir, backdrop_dir, meta)
+    if keep_on:
+        if not cur_path:
+            print("No wallpaper is cached yet to keep.")
+            return 1
+        meta["pinned"] = True
+        meta["pinned_path"] = str(cur_path)
+        meta.setdefault("path", str(cur_path))
+        save_json_atomic(state_file, meta)
+        title = meta.get("title") or cur_path.stem
+        msg = f"Keeping '{title}' (daily auto-update paused)."
+        print(msg)
+        send_cde_notification("Wallpaper Locked", msg)
+    else:
+        meta["pinned"] = False
+        meta["pinned_path"] = ""
+        save_json_atomic(state_file, meta)
+        msg = "Daily Bing wallpaper auto-updates resumed."
+        print(msg)
+        send_cde_notification("Wallpaper Unlocked", msg)
+    return 0
+
+
+def show_info_dialog(state_file: Path, state_dir: Path, backdrop_dir: Path) -> int:
+    ensure_x11_env()
+    meta = load_json_safe(state_file, {})
+    if not meta:
+        msg = "No Bing wallpaper has been applied yet."
+        is_pinned = False
+    else:
+        date_raw = meta.get("startdate", "")
+        if len(date_raw) == 8:
+            date_fmt = f"{date_raw[:4]}-{date_raw[4:6]}-{date_raw[6:8]}"
+        else:
+            date_fmt = date_raw
+        is_pinned = bool(meta.get("pinned"))
+        status_str = "LOCKED (Keeping this wallpaper)" if is_pinned else "Auto-updating daily"
+        msg = (
+            f"Title:  {meta.get('title', 'Bing Wallpaper')}\n\n"
+            f"Details:  {meta.get('copyright', '')}\n\n"
+            f"Date:  {date_fmt}\n"
+            f"Mode:  {status_str}\n"
+            f"Backdrop:  {meta.get('path', '')}"
+        )
+
+    print(msg)
+    dtksh = Path("/usr/dt/bin/dtksh")
+    if dtksh.exists() and os.environ.get("DISPLAY"):
+        keep_btn_label = "Resume Daily Updates" if is_pinned else "Keep This Wallpaper"
+        dtksh_script = """
+okCB() { exit 0; }
+keepCB() { exit 42; }
+XtInitialize TOP bingInfo BingInfo "$@"
+XmCreateInformationDialog DLG $TOP "bingDialog" \
+    dialogTitle:"Bing Desktop Wallpaper" \
+    messageString:"$BING_INFO_MSG" \
+    okLabelString:"Close" \
+    cancelLabelString:"$BING_KEEP_LABEL"
+XmMessageBoxGetChild HELP $DLG DIALOG_HELP_BUTTON
+XtUnmanageChild $HELP
+XtAddCallback $DLG okCallback "okCB"
+XtAddCallback $DLG cancelCallback "keepCB"
+XtManageChild $DLG
+XtMainLoop
+"""
+        env = os.environ.copy()
+        env["BING_INFO_MSG"] = msg
+        env["BING_KEEP_LABEL"] = keep_btn_label
+        res = subprocess.run([str(dtksh), "-c", dtksh_script], env=env, check=False)
+        if res.returncode == 42:
+            return set_keep_state(state_file, state_dir, backdrop_dir, not is_pinned)
+    return 0
+
+
+def commit_and_apply(
+    entry: dict,
+    idx: int,
+    jpg_path: Path,
+    state_dir: Path,
+    state_file: Path,
+    titles_file: Path,
+    backdrop_dir: Path,
+    pinned: bool = False,
+    pinned_path: str = "",
+) -> None:
+    titles_map: dict[str, str] = load_json_safe(titles_file, {})
+    startdate = entry.get("startdate", "")
+    date_label = f"{startdate[:4]}-{startdate[4:6]}-{startdate[6:8]}" if len(startdate) == 8 else startdate
+    titles_map[jpg_path.stem] = f"Bing {date_label}: {entry.get('title', 'Wallpaper')}"
+    save_json_atomic(titles_file, titles_map)
+
+    protected = {jpg_path}
+    if pinned and pinned_path:
+        protected.add(Path(pinned_path))
+    update_backdrop_descriptions_and_prune(backdrop_dir, state_dir, protected_paths=protected)
+
+    apply_cde_backdrop(jpg_path)
+
+    current_link = state_dir / "current.jpg"
+    tmp_link = state_dir / ".current.jpg.tmp"
+    tmp_link.unlink(missing_ok=True)
+    tmp_link.symlink_to(jpg_path)
+    tmp_link.replace(current_link)
+
+    meta = {
+        "index": idx,
+        "startdate": startdate,
+        "title": entry.get("title", ""),
+        "copyright": entry.get("copyright", ""),
+        "urlbase": entry.get("urlbase", ""),
+        "path": str(jpg_path),
+        "pinned": pinned,
+        "pinned_path": pinned_path if pinned else "",
+        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+    }
+    save_json_atomic(state_file, meta)
+    print(f"Applied Bing wallpaper [{date_label}]: {meta['title']} -> {jpg_path}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Update CDE backdrop with Bing daily wallpapers")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--today", action="store_true", help="Apply today's Bing wallpaper (unpins if kept)")
+    group.add_argument("--auto", action="store_true", help="Automatic timer/startup refresh (respects Keep lock & offline cache)")
+    group.add_argument("--prev", action="store_true", help="Switch to the previous (older) Bing wallpaper")
+    group.add_argument("--next", action="store_true", help="Switch to the next (newer) Bing wallpaper")
+    group.add_argument("--reapply", action="store_true", help="Re-scale current cached wallpaper (e.g. after rotation)")
+    group.add_argument("--info", action="store_true", help="Show info dialog for current Bing wallpaper")
+    group.add_argument("--keep", action="store_true", help="Lock/keep the current wallpaper across daily updates")
+    group.add_argument("--unkeep", action="store_true", help="Unlock and resume daily Bing wallpaper updates")
+    group.add_argument("--toggle-keep", action="store_true", help="Toggle keeping the current wallpaper")
+    parser.add_argument(
+        "--wait-network",
+        action="store_true",
+        help="Retry fetching feed if network is still coming up after login/boot",
+    )
+    args = parser.parse_args()
+
+    state_dir = Path.home() / ".cache" / "cde-bing-wallpaper"
+    state_dir.mkdir(parents=True, exist_ok=True)
+    state_file = state_dir / "current.json"
+    titles_file = state_dir / "titles.json"
+    feed_cache = state_dir / "feed.json"
+    backdrop_dir = Path.home() / ".dt" / "backdrops"
+
+    meta = load_json_safe(state_file, {})
+
+    if args.info:
+        return show_info_dialog(state_file, state_dir, backdrop_dir)
+
+    if args.keep:
+        return set_keep_state(state_file, state_dir, backdrop_dir, True)
+    if args.unkeep:
+        return set_keep_state(state_file, state_dir, backdrop_dir, False)
+    if args.toggle_keep:
+        return set_keep_state(state_file, state_dir, backdrop_dir, not bool(meta.get("pinned")))
+
+    last_cached = find_last_cached_wallpaper(state_dir, backdrop_dir, meta)
+
+    if args.reapply:
+        if last_cached:
+            apply_cde_backdrop(last_cached)
+            return 0
+        return 0
+
+    # Instant anti-grey-screen protection: on startup/wake/timer runs, immediately
+    # ensure the last cached wallpaper is painted BEFORE any network call or retry wait!
+    if args.auto or args.wait_network:
+        if last_cached:
+            try:
+                apply_cde_backdrop(last_cached)
+            except Exception as exc:
+                print(f"Warning: immediate cached backdrop restore failed: {exc}", file=sys.stderr)
+
+    # Automatic scheduled refresh respects "Keep This Wallpaper" lock!
+    if args.auto and meta.get("pinned"):
+        pinned_p = Path(meta.get("pinned_path") or meta.get("path") or "")
+        if pinned_p.is_file() and pinned_p.stat().st_size > 10_000:
+            # Refresh feed cache silently in background if online, without changing backdrop
+            try:
+                fetch_bing_feed(wait_network=False, feed_cache=feed_cache)
+            except Exception:
+                pass
+            print(f"Wallpaper is locked (Keep This Wallpaper): staying on {pinned_p}")
+            return 0
+
+    # Fetch Bing feed (online), or fall back gracefully to local cache when offline
+    online = True
+    try:
+        feed_images = fetch_bing_feed(wait_network=args.wait_network, feed_cache=feed_cache)
+    except Exception as exc:
+        online = False
+        print(f"Offline or Bing unreachable ({exc}); using cached wallpapers.", file=sys.stderr)
+        feed_images = load_json_safe(feed_cache, [])
+
+    titles_map: dict[str, str] = load_json_safe(titles_file, {})
+    catalog = build_wallpaper_catalog(feed_images, backdrop_dir, titles_map)
+
+    if not catalog:
+        # Completely offline with no cached catalog -> keep last wallpaper if any, never go grey
+        if last_cached:
+            print(f"Offline with empty feed cache; keeping last wallpaper {last_cached}")
+            return 0
+        print("Offline and no cached wallpapers exist yet.", file=sys.stderr)
+        return 0
+
+    # Handle --prev (older) and --next (newer), working both online and offline!
+    if args.prev or args.next:
+        cur_idx = find_current_catalog_index(catalog, meta)
+        step = 1 if args.prev else -1  # catalog[0]=Today (newest), catalog[1]=Yesterday (older)
+        chosen_idx = None
+        chosen_path = None
+        for offset in range(1, len(catalog) + 1):
+            cand_idx = (cur_idx + step * offset) % len(catalog)
+            cand_entry = catalog[cand_idx]
+            try:
+                cand_path = prepare_backdrop_image(cand_entry, backdrop_dir, allow_download=online)
+                chosen_idx = cand_idx
+                chosen_path = cand_path
+                break
+            except Exception:
+                continue
+
+        if chosen_idx is None or chosen_path is None:
+            print("No alternate wallpaper available offline; keeping current wallpaper.")
+            return 0
+
+        # Manually browsing Prev/Next switches wallpaper and clears any prior Keep lock
+        commit_and_apply(
+            catalog[chosen_idx],
+            chosen_idx,
+            chosen_path,
+            state_dir,
+            state_file,
+            titles_file,
+            backdrop_dir,
+            pinned=False,
+            pinned_path="",
+        )
+        return 0
+
+    # Default / --today / --auto (when not pinned): apply today's wallpaper (index 0)
+    if not online:
+        # Offline during daily check -> keep the last wallpaper untouched!
+        print(f"Offline during daily check; keeping last wallpaper ({last_cached}).")
+        return 0
+
+    entry = catalog[0]
+    try:
+        jpg_path = prepare_backdrop_image(entry, backdrop_dir, allow_download=True)
+    except Exception as exc:
+        print(f"Download failed ({exc}); keeping last wallpaper ({last_cached}).", file=sys.stderr)
+        return 0
+
+    commit_and_apply(
+        entry,
+        0,
+        jpg_path,
+        state_dir,
+        state_file,
+        titles_file,
+        backdrop_dir,
+        pinned=False,
+        pinned_path="",
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

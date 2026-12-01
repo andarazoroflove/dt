@@ -1,0 +1,49 @@
+######################################################################
+# dtPad — Fullscreen Pen/Stylus Legal Pad, Vector Shapes & PDF Notebook
+######################################################################
+set DtDbVersion=1.0
+
+ACTION dtPad
+{
+     LABEL         dtPad
+     ARG_COUNT     0
+     ICON          dtpad_pad
+     TYPE          COMMAND
+     WINDOW_TYPE   NO_STDIO
+     EXEC_STRING   __HOME__/.local/bin/dtPad
+     DESCRIPTION   dtPad — Fullscreen Pen Legal Pad, Shapes & PDF Notebook.
+}
+
+ACTION dtPad
+{
+     LABEL         dtPad
+     ICON          dtpad_pad
+     TYPE          COMMAND
+     WINDOW_TYPE   NO_STDIO
+     EXEC_STRING   __HOME__/.local/bin/dtPad "%(File)Arg_1%"
+     DESCRIPTION   Open note in dtPad Legal Pad.
+}
+
+DATA_ATTRIBUTES DTPAD_NOTE
+{
+     ACTIONS       Open,dtPad
+     ICON          dtpad_pad
+     NAME_TEMPLATE %s.dtpad
+     MIME_TYPE     application/x-dtpad
+     DESCRIPTION   dtPad Legal Pad Vector Notebook File
+}
+
+DATA_CRITERIA DTPAD_NOTE1
+{
+     DATA_ATTRIBUTES_NAME DTPAD_NOTE
+     MODE                 f&!x
+     NAME_PATTERN         *.dtpad
+}
+
+ACTION Open
+{
+     LABEL         Open
+     ARG_TYPE      DTPAD_NOTE
+     TYPE          MAP
+     MAP_ACTION    dtPad
+}

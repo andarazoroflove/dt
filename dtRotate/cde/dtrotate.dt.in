@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtRotate
+{
+    LABEL           dtRotate
+    ICON            dtrotate
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-rotate-screen
+    DESCRIPTION     dtRotate — Native OSF/Motif Display, Wacom Digitizer & Accelerometer Rotation Manager.
+}

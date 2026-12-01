@@ -1,0 +1,11 @@
+CONTROL	dtWWAN
+{
+   TYPE	icon
+   CONTAINER_TYPE	SUBPANEL
+   CONTAINER_NAME	Style
+   POSITION_HINTS	last
+   LABEL	dtWWAN
+   ICON	dtwwan
+   PUSH_ACTION	dtWWAN
+   HELP_STRING	dtWWAN — Native OSF/Motif 4G LTE Cellular Modem, SMS & GPS Field Deck for CDE.
+}

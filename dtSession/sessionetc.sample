@@ -1,0 +1,59 @@
+#!/bin/sh
+# CDE Session Startup Hook (~/.dt/sessions/sessionetc)
+# Launches Toughbook CF-C2 background services & Front Panel System Tray.
+
+if [ -z "$XDG_RUNTIME_DIR" ] && [ -d "/run/user/$(/usr/bin/id -u)" ]; then
+    export XDG_RUNTIME_DIR="/run/user/$(/usr/bin/id -u)"
+fi
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && [ -n "$XDG_RUNTIME_DIR" ] && [ -S "$XDG_RUNTIME_DIR/bus" ]; then
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+fi
+
+# Strip any stale saved FrontPanel geometry so dtwm & cde-panel-tray always center it
+if [ -x /usr/bin/xrdb ]; then
+    /usr/bin/xrdb -query 2>/dev/null | /bin/grep -v -E 'FrontPanel[*.]geometry' | /usr/bin/xrdb -load 2>/dev/null || true
+fi
+
+# Merge Ctrl+V / Clipboard & HamClock Saver X11 resources for dtterm, xterm & dtsession
+if [ -x /usr/bin/xrdb ]; then
+    /usr/bin/xrdb -merge <<'EOF'
+dtsession*saverList: StartDtscreenHamClock
+dtsession*saverTimeout: 15
+dtsession*lockTimeout: 30
+dtsession*cycleTimeout: 0
+Dtterm*dtTerm*translations: #override \n\
+  Ctrl Shift <Key>c: copy-clipboard()\n\
+  Ctrl Shift <Key>v: paste-clipboard()\n\
+  ~Shift ~Meta ~Alt Ctrl <Key>v: paste-clipboard()
+XTerm*VT100.selectToClipboard: true
+XTerm*VT100.translations: #override \n\
+  Ctrl Shift <Key>c: copy-selection(CLIPBOARD)\n\
+  Ctrl Shift <Key>v: insert-selection(CLIPBOARD, PRIMARY)\n\
+  ~Shift ~Meta ~Alt Ctrl <Key>v: insert-selection(CLIPBOARD, PRIMARY)
+EOF
+fi
+
+# Start IIO Accelerometer Auto-Rotate & ALS Auto-Brightness Daemon
+if [ -x "$HOME/.local/bin/cde-autohw-daemon" ]; then
+    "$HOME/.local/bin/cde-autohw-daemon" --daemon >/dev/null 2>&1
+fi
+
+# Start Dark OSF/Motif Desktop Notification Daemon (org.freedesktop.Notifications)
+if [ -x "$HOME/.local/bin/cde-notifyd" ]; then
+    "$HOME/.local/bin/cde-notifyd" --daemon >/dev/null 2>&1
+fi
+
+# Start Event-Driven USB & SD/MMC Removable Media Automounter
+if [ -x "$HOME/.local/bin/cde-automount" ]; then
+    "$HOME/.local/bin/cde-automount" --daemon >/dev/null 2>&1
+fi
+
+# Start Embedded CDE Front Panel Mini System Tray + Live Perfmeter
+if [ -x "$HOME/.local/bin/cde-panel-tray" ]; then
+    (sleep 1 && "$HOME/.local/bin/cde-panel-tray" --daemon) >/dev/null 2>&1 &
+fi
+
+# Start Background ESPHamClock Daemon + 15m Saver / 20m Dim / 30m Off+Lock Controller
+if [ -x "$HOME/.local/bin/cde-hamclock-mgr" ]; then
+    "$HOME/.local/bin/cde-hamclock-mgr" --daemon >/dev/null 2>&1
+fi

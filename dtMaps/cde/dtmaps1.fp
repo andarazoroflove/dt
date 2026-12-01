@@ -2,7 +2,7 @@ CONTROL	dtMaps
 {
    TYPE	icon
    CONTAINER_TYPE	SUBPANEL
-   CONTAINER_NAME	Applications
+   CONTAINER_NAME	Style
    POSITION_HINTS	last
    LABEL	dtMaps
    ICON	dtmaps

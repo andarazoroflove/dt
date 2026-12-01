@@ -11,7 +11,8 @@ Manages classic Windows 95/98/XP/7/10 applications and offline GOG installers on
 
 - **GOG & Classic Installer Wizard** — Installs `.exe`, `.msi`, `.bat`, or portable folders into clean Wine prefixes while filtering out `Uninstall`/`Setup`/`Readme` clutter.
 - **Pure-Python PE32 / PE32+ / 16-Bit NE Icon Extractor** — Converts embedded Windows DIB icons + 1-bit AND masks into native CDE `.l.pm`/`.m.pm`/`.s.pm`/`.t.pm` icons.
-- **Per-App Windows Version & Virtual Desktop** — Switch `win95`..`win10`, `640x480`..`1280x720` virtual desktops, Winetricks runtimes, `winecfg`, and `regedit` in one click.
+- **Native CDE Motif Framed Virtual Desktop (`dtwine-frame`)** — Wraps sub-panel classic games (`640×480`, `800×600`, `1024×768`, `1280×720`) in an authentic 3D beveled CDE OSF/Motif window with a draggable Top Bar and 4 tactile Motif controls (**Minimize `[•]`**, **Maximize/Center `[□]`**, **Fullscreen `[⛶]`**, and **Close `[✕]`**), plus hardware XRandR scaling in Fullscreen and instant **`Pause / Break`** key return to Windowed mode.
+- **Per-App Windows Version & Runtime Tools** — Switch `win95`..`win10`, Winetricks runtimes, `winecfg`, and `regedit` in one click.
 
 ## Installation
 

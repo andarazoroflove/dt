@@ -262,6 +262,11 @@ PYTHON_CDE_APPS = [
     ("dtSys",     "dtsys",     ("python3", "gir1.2-gtk-3", "libgtk-3", "libcairo")),
     ("dtNet",     "dtnet",     ("python3", "gir1.2-gtk-3", "libgtk-3", "python3-requests", "libcairo")),
     ("dtDeluge",  "dtdeluge",  ("python3", "gir1.2-gtk-3", "libgtk-3", "python3-requests", "python3-pil", "libcairo")),
+    ("dtWrite",   "dtwrite",   ("python3", "gir1.2-gtk-3", "libgtk-3", "libreoffice-core", "libreoffice-writer", "abiword", "libcairo")),
+    ("dtSheets",  "dtsheets",  ("python3", "gir1.2-gtk-3", "libgtk-3", "libreoffice-core", "libreoffice-calc", "python3-numpy", "libcairo")),
+    ("dtSlides",  "dtslides",  ("python3", "gir1.2-gtk-3", "libgtk-3", "libreoffice-core", "libreoffice-impress", "python3-pil", "libcairo")),
+    ("dtPad",     "dtpad",     ("python3", "gir1.2-gtk-3", "libgtk-3", "libcairo")),
+    ("dtWallpaper", "cde-bing-wallpaper", ("python3",)),
 ]
 
 # Known C/Motif targets when a Makefile-based CDE source directory is present
@@ -270,6 +275,8 @@ MOTIF_TARGET_MAP = [
     ("dtCalendar (dtcm)",   "cde-calendar",            LOCAL_BIN / "cde-calendar",              ["cde_calendar.c"]),
     ("dtTerm (cde-term)",   "cde-term",                LOCAL_BIN / "cde-term",                  ["cde_term.c", "cde_term_icon.h"]),
     ("dtCalc (cde-calc)",   "cde-calc",                LOCAL_BIN / "cde-calc",                  ["cde_calc.c", "cde_calc_icon.h"]),
+    ("dtTask (dttask)",     "dttask",                  LOCAL_BIN / "dttask",                    ["dttask.c", "cde_motif_theme.h"]),
+    ("dtVPN (wg0)",         "cde-vpn-manager",         LOCAL_BIN / "cde-vpn-manager",           ["cde_vpn_manager.c", "cde_motif_theme.h"]),
     ("CDE Screenshot",      "cde-shot",                LOCAL_BIN / "cde-shot",                  ["cde_shot.c", "cde_motif_theme.h"]),
     ("CDE Panel Tray",      "cde-panel-tray",          LOCAL_BIN / "cde-panel-tray",            ["cde_panel_tray.c"]),
     ("CDE Layout Helper",   "cde-apply-layout",        LOCAL_BIN / "cde-apply-layout",          ["cde_apply_layout.c"]),

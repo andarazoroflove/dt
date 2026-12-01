@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtShot
+{
+    LABEL           dtShot
+    ICON            dtshot
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-shot
+    DESCRIPTION     dtShot — Fast Xlib Crosshair Screenshot & Vector Markup Utility for CDE.
+}

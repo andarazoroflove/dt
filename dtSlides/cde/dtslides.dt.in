@@ -1,0 +1,133 @@
+set DtDbVersion=1.0
+
+DATA_ATTRIBUTES PRESENTATION_PPTX
+{
+     ACTIONS         Open,dtSlides
+     ICON            dtslides
+     NAME_TEMPLATE   %s.pptx
+     MIME_TYPE       application/vnd.openxmlformats-officedocument.presentationml.presentation
+     DESCRIPTION     Office Open XML Presentation (.pptx) opened with dtSlides.
+     TYPE_LABEL      PRESENTATION_PPTX
+}
+
+DATA_CRITERIA PRESENTATION_PPTX1
+{
+     DATA_ATTRIBUTES_NAME PRESENTATION_PPTX
+     MODE                 f
+     NAME_PATTERN         *.pptx
+}
+
+DATA_CRITERIA PRESENTATION_PPTM1
+{
+     DATA_ATTRIBUTES_NAME PRESENTATION_PPTX
+     MODE                 f
+     NAME_PATTERN         *.pptm
+}
+
+DATA_CRITERIA PRESENTATION_PPSX1
+{
+     DATA_ATTRIBUTES_NAME PRESENTATION_PPTX
+     MODE                 f
+     NAME_PATTERN         *.ppsx
+}
+
+DATA_CRITERIA PRESENTATION_POTX1
+{
+     DATA_ATTRIBUTES_NAME PRESENTATION_PPTX
+     MODE                 f
+     NAME_PATTERN         *.potx
+}
+
+DATA_ATTRIBUTES PRESENTATION_PPT
+{
+     ACTIONS         Open,dtSlides
+     ICON            dtslides
+     NAME_TEMPLATE   %s.ppt
+     MIME_TYPE       application/vnd.ms-powerpoint
+     DESCRIPTION     Microsoft PowerPoint Presentation (.ppt / .pps) opened with dtSlides.
+     TYPE_LABEL      PRESENTATION_PPT
+}
+
+DATA_CRITERIA PRESENTATION_PPT1
+{
+     DATA_ATTRIBUTES_NAME PRESENTATION_PPT
+     MODE                 f
+     NAME_PATTERN         *.ppt
+}
+
+DATA_CRITERIA PRESENTATION_PPS1
+{
+     DATA_ATTRIBUTES_NAME PRESENTATION_PPT
+     MODE                 f
+     NAME_PATTERN         *.pps
+}
+
+DATA_ATTRIBUTES PRESENTATION_ODP
+{
+     ACTIONS         Open,dtSlides
+     ICON            dtslides
+     NAME_TEMPLATE   %s.odp
+     MIME_TYPE       application/vnd.oasis.opendocument.presentation
+     DESCRIPTION     OpenDocument Presentation (.odp / .otp) opened with dtSlides.
+     TYPE_LABEL      PRESENTATION_ODP
+}
+
+DATA_CRITERIA PRESENTATION_ODP1
+{
+     DATA_ATTRIBUTES_NAME PRESENTATION_ODP
+     MODE                 f
+     NAME_PATTERN         *.odp
+}
+
+DATA_CRITERIA PRESENTATION_OTP1
+{
+     DATA_ATTRIBUTES_NAME PRESENTATION_ODP
+     MODE                 f
+     NAME_PATTERN         *.otp
+}
+
+DATA_ATTRIBUTES PRESENTATION_KEY
+{
+     ACTIONS         Open,dtSlides
+     ICON            dtslides
+     NAME_TEMPLATE   %s.key
+     MIME_TYPE       application/x-iwork-keynote-sffkey
+     DESCRIPTION     Apple Keynote Presentation (.key) opened with dtSlides.
+     TYPE_LABEL      PRESENTATION_KEY
+}
+
+DATA_CRITERIA PRESENTATION_KEY1
+{
+     DATA_ATTRIBUTES_NAME PRESENTATION_KEY
+     MODE                 f
+     NAME_PATTERN         *.key
+}
+
+ACTION Open
+{
+     LABEL           Open
+     ARG_TYPE        PRESENTATION_PPTX,PRESENTATION_PPT,PRESENTATION_ODP,PRESENTATION_KEY
+     TYPE            MAP
+     MAP_ACTION      dtSlides
+}
+
+ACTION dtSlides
+{
+     LABEL         dtSlides
+     ICON          dtslides
+     TYPE          COMMAND
+     WINDOW_TYPE   NO_STDIO
+     EXEC_STRING   __HOME__/.local/bin/dtslides "%(File)Arg_1%"
+     DESCRIPTION   dtSlides — CDE Presentation Studio & Slide Show Engine.
+}
+
+ACTION dtSlides
+{
+     LABEL         dtSlides
+     ARG_COUNT     0
+     ICON          dtslides
+     TYPE          COMMAND
+     WINDOW_TYPE   NO_STDIO
+     EXEC_STRING   __HOME__/.local/bin/dtslides
+     DESCRIPTION   dtSlides — CDE Presentation Studio & Slide Show Engine.
+}

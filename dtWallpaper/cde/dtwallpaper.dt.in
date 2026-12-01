@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtWallpaper
+{
+    LABEL           dtWallpaper
+    ICON            dtwallpaper
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-bing-wallpaper --info
+    DESCRIPTION     dtWallpaper — Atomic Zero-Flicker Daily Bing Backdrop Manager for CDE.
+}

@@ -1,0 +1,21 @@
+set DtDbVersion=1.0
+
+ACTION StartDtscreenHud
+{
+    LABEL           3D Terrain & Telemetry HUD
+    ICON            dtsaver
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-saver-hud
+    DESCRIPTION     Native CDE (dtscreen) 3D Wireframe Terrain & Telemetry HUD Screensaver.
+}
+
+ACTION dtSaver
+{
+    LABEL           dtSaver
+    ICON            dtsaver
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-saver-hud --window
+    DESCRIPTION     Preview 3D Wireframe Terrain & Telemetry HUD Screensaver in a window.
+}

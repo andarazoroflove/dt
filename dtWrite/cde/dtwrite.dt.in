@@ -1,0 +1,149 @@
+set DtDbVersion=1.0
+
+DATA_ATTRIBUTES DTWRITE_DOCX_FILE
+{
+     ACTIONS         Open,dtWrite
+     ICON            dtwrite
+     NAME_TEMPLATE   %s.docx
+     MIME_TYPE       application/vnd.openxmlformats-officedocument.wordprocessingml.document
+     DESCRIPTION     Microsoft Word 2019/365 Document (.docx) opened with dtWrite.
+     TYPE_LABEL      DTWRITE_DOCX_FILE
+}
+
+DATA_CRITERIA DTWRITE_DOCX_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTWRITE_DOCX_FILE
+     MODE                 f
+     NAME_PATTERN         *.docx
+}
+
+DATA_ATTRIBUTES DTWRITE_DOC_FILE
+{
+     ACTIONS         Open,dtWrite
+     ICON            dtwrite
+     NAME_TEMPLATE   %s.doc
+     MIME_TYPE       application/msword
+     DESCRIPTION     Microsoft Word 97-2003 Document (.doc) opened with dtWrite.
+     TYPE_LABEL      DTWRITE_DOC_FILE
+}
+
+DATA_CRITERIA DTWRITE_DOC_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTWRITE_DOC_FILE
+     MODE                 f
+     NAME_PATTERN         *.doc
+}
+
+DATA_ATTRIBUTES DTWRITE_ODT_FILE
+{
+     ACTIONS         Open,dtWrite
+     ICON            dtwrite
+     NAME_TEMPLATE   %s.odt
+     MIME_TYPE       application/vnd.oasis.opendocument.text
+     DESCRIPTION     OpenDocument Text (.odt) opened with dtWrite.
+     TYPE_LABEL      DTWRITE_ODT_FILE
+}
+
+DATA_CRITERIA DTWRITE_ODT_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTWRITE_ODT_FILE
+     MODE                 f
+     NAME_PATTERN         *.odt
+}
+
+DATA_ATTRIBUTES DTWRITE_WPD_FILE
+{
+     ACTIONS         Open,dtWrite
+     ICON            dtwrite
+     NAME_TEMPLATE   %s.wpd
+     MIME_TYPE       application/vnd.wordperfect
+     DESCRIPTION     WordPerfect Document (.wpd) opened with dtWrite.
+     TYPE_LABEL      DTWRITE_WPD_FILE
+}
+
+DATA_CRITERIA DTWRITE_WPD_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTWRITE_WPD_FILE
+     MODE                 f
+     NAME_PATTERN         *.wpd
+}
+
+DATA_ATTRIBUTES DTWRITE_ABW_FILE
+{
+     ACTIONS         Open,dtWrite
+     ICON            dtwrite
+     NAME_TEMPLATE   %s.abw
+     MIME_TYPE       application/x-abiword
+     DESCRIPTION     AbiWord Document (.abw) opened with dtWrite.
+     TYPE_LABEL      DTWRITE_ABW_FILE
+}
+
+DATA_CRITERIA DTWRITE_ABW_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTWRITE_ABW_FILE
+     MODE                 f
+     NAME_PATTERN         *.abw
+}
+
+DATA_ATTRIBUTES DTWRITE_ZABW_FILE
+{
+     ACTIONS         Open,dtWrite
+     ICON            dtwrite
+     NAME_TEMPLATE   %s.zabw
+     MIME_TYPE       application/x-abiword-compressed
+     DESCRIPTION     Compressed AbiWord Document (.zabw) opened with dtWrite.
+     TYPE_LABEL      DTWRITE_ZABW_FILE
+}
+
+DATA_CRITERIA DTWRITE_ZABW_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTWRITE_ZABW_FILE
+     MODE                 f
+     NAME_PATTERN         *.zabw
+}
+
+DATA_ATTRIBUTES DTWRITE_WPS_FILE
+{
+     ACTIONS         Open,dtWrite
+     ICON            dtwrite
+     NAME_TEMPLATE   %s.wps
+     MIME_TYPE       application/vnd.ms-works
+     DESCRIPTION     Microsoft Works Document (.wps) opened with dtWrite.
+     TYPE_LABEL      DTWRITE_WPS_FILE
+}
+
+DATA_CRITERIA DTWRITE_WPS_FILE1
+{
+     DATA_ATTRIBUTES_NAME DTWRITE_WPS_FILE
+     MODE                 f
+     NAME_PATTERN         *.wps
+}
+
+ACTION Open
+{
+     LABEL           Open
+     ARG_TYPE        DTWRITE_DOCX_FILE,DTWRITE_DOC_FILE,DTWRITE_ODT_FILE,DTWRITE_WPD_FILE,DTWRITE_ABW_FILE,DTWRITE_ZABW_FILE,DTWRITE_WPS_FILE
+     TYPE            MAP
+     MAP_ACTION      dtWrite
+}
+
+ACTION dtWrite
+{
+     LABEL         dtWrite
+     ICON          dtwrite
+     TYPE          COMMAND
+     WINDOW_TYPE   NO_STDIO
+     EXEC_STRING   __HOME__/.local/bin/dtwrite "%(File)Arg_1%"
+     DESCRIPTION   dtWrite — CDE Workstation Word Processor (Office 365, ODT, WordPerfect, AbiWord).
+}
+
+ACTION dtWrite
+{
+     LABEL         dtWrite
+     ARG_COUNT     0
+     ICON          dtwrite
+     TYPE          COMMAND
+     WINDOW_TYPE   NO_STDIO
+     EXEC_STRING   __HOME__/.local/bin/dtwrite
+     DESCRIPTION   dtWrite — CDE Workstation Word Processor (Office 365, ODT, WordPerfect, AbiWord).
+}

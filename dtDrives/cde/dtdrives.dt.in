@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtDrives
+{
+    LABEL           dtDrives
+    ICON            dtdrives
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-drives
+    DESCRIPTION     dtDrives — Native OSF/Motif Removable USB/SD/MMC Volume Mounter & Netlink Automounter.
+}

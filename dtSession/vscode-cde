@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# Wrapper for Visual Studio Code on CDE (Common Desktop Environment / dtwm)
+# - Configures VS Code to use native OSF/Motif window decorations (resizable borders,
+#   4 corner handles, titlebar, Minimize & Maximize) instead of non-resizable CSD.
+# - Keeps initial window geometry cleanly framed above the CDE Front Panel.
+# - Runs lightweight event-driven X11 Motif frame enforcer (vscode-cde-wm) so
+#   floating auxiliary/agent windows also stay resizable under dtwm.
+
+set -u
+
+UID_NOW="$(/usr/bin/id -u)"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$UID_NOW}"
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ -S "$XDG_RUNTIME_DIR/bus" ]; then
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+fi
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/dt/bin:/usr/bin:/bin:/snap/bin:${PATH:-}"
+
+# Import DISPLAY / XAUTHORITY from live CDE session if launched outside X env
+if [ -z "${DISPLAY:-}" ] || [ -z "${XAUTHORITY:-}" ]; then
+    DTS_PID="$(/usr/bin/pgrep -u "$UID_NOW" -x dtwm 2>/dev/null | /usr/bin/head -n 1 || /usr/bin/pgrep -u "$UID_NOW" -x dtsession 2>/dev/null | /usr/bin/head -n 1 || true)"
+    if [ -n "$DTS_PID" ] && [ -r "/proc/$DTS_PID/environ" ]; then
+        eval "$(/usr/bin/python3 - "$DTS_PID" <<'PY'
+import shlex, sys
+raw = open(f"/proc/{sys.argv[1]}/environ", "rb").read().split(b"\x00")
+for item in raw:
+    if b"=" not in item:
+        continue
+    k, v = item.decode("utf-8", "surrogateescape").split("=", 1)
+    if k in {"DISPLAY", "XAUTHORITY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"} and v:
+        print(f"export {k}={shlex.quote(v)}")
+PY
+)"
+    fi
+fi
+export DISPLAY="${DISPLAY:-:0}"
+
+# Ensure VS Code settings & initial window state work cleanly with CDE dtwm
+/usr/bin/python3 - <<'PY' 2>/dev/null || true
+import json, os
+
+home = os.path.expanduser("~")
+settings_dir = os.path.join(home, ".config", "Code", "User")
+settings_path = os.path.join(settings_dir, "settings.json")
+os.makedirs(settings_dir, exist_ok=True)
+
+data = {}
+if os.path.isfile(settings_path):
+    try:
+        with open(settings_path, "r", encoding="utf-8") as f:
+            loaded = json.load(f)
+            if isinstance(loaded, dict):
+                data = loaded
+    except Exception:
+        data = None
+
+if isinstance(data, dict):
+    changed = False
+    if data.get("window.titleBarStyle") != "native":
+        data["window.titleBarStyle"] = "native"
+        changed = True
+    if "window.menuStyle" not in data:
+        data["window.menuStyle"] = "custom"
+        changed = True
+    if changed:
+        tmp = settings_path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=4)
+            f.write("\n")
+        os.replace(tmp, settings_path)
+
+storage_path = os.path.join(settings_dir, "globalStorage", "storage.json")
+if os.path.isfile(storage_path):
+    try:
+        with open(storage_path, "r", encoding="utf-8") as f:
+            st = json.load(f)
+        ui = st.get("windowsState", {}).get("lastActiveWindow", {}).get("uiState")
+        if isinstance(ui, dict):
+            mode = ui.get("mode", 1)
+            w = ui.get("width", 1200)
+            h = ui.get("height", 615)
+            if mode == 0 or w >= 1360 or h > 660:
+                ui["mode"] = 1
+                ui["x"] = 77
+                ui["y"] = 20
+                ui["width"] = 1200
+                ui["height"] = 615
+                tmp = storage_path + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(st, f, indent=4)
+                    f.write("\n")
+                os.replace(tmp, storage_path)
+    except Exception:
+        pass
+PY
+
+if [ "${1:-}" = "--fix-current" ]; then
+    if [ -x "$HOME/.local/bin/vscode-cde-wm" ]; then
+        "$HOME/.local/bin/vscode-cde-wm" --apply-now >/dev/null 2>&1 || true
+        nohup "$HOME/.local/bin/vscode-cde-wm" --daemon >/dev/null 2>&1 < /dev/null &
+    fi
+    exit 0
+fi
+
+# Start event-driven Motif frame & resize helper in background
+if [ -x "$HOME/.local/bin/vscode-cde-wm" ]; then
+    nohup "$HOME/.local/bin/vscode-cde-wm" --daemon >/dev/null 2>&1 < /dev/null &
+fi
+
+exec /usr/bin/code --ozone-platform=x11 "$@"

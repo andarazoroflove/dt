@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtSensors
+{
+    LABEL           dtSensors
+    ICON            dtsensors
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-sensor-deck
+    DESCRIPTION     dtSensors — Native OSF/Motif Artificial Horizon, Compass, Lux & Thermal HUD for CDE.
+}

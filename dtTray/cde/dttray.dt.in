@@ -1,0 +1,11 @@
+set DtDbVersion=1.0
+
+ACTION dtTray
+{
+    LABEL           dtTray
+    ICON            dttray
+    TYPE            COMMAND
+    WINDOW_TYPE     NO_STDIO
+    EXEC_STRING     __HOME__/.local/bin/cde-panel-tray
+    DESCRIPTION     dtTray — Native X11/Motif Embedded CDE Front Panel System Tray & Live Perfmeter.
+}
